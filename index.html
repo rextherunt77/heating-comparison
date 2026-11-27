@@ -106,6 +106,10 @@ select{width:100%;text-align:left}
 const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
+const VERSION='1.2.0',BUILD='28.11.2026';
+const CHANGES=[['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona'],
+ ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko'],
+ ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio']];
 const KEY='lammitys-asetukset-v2';
 const WOODS=[{id:'koivu',n:'Koivu',e:1010,p:75},{id:'seka',n:'Sekapuu (koivu+havu)',e:930,p:65},{id:'manty',n:'Mänty',e:880,p:60},{id:'kuusi',n:'Kuusi',e:830,p:55},{id:'leppa',n:'Leppä',e:800,p:70},{id:'haapa',n:'Haapa',e:800,p:60}];
 const woodName=s=>(WOODS.find(w=>w.id===s.woodType)||{n:'Oma puu'}).n;
@@ -447,6 +451,10 @@ function Settings({s,set,reset}){
     <section class="panel"><div class="ptitle"><h2>Tallennus</h2></div>
       <p class="note" style=${{marginTop:0}}>Asetukset tallentuvat tähän selaimeen automaattisesti.</p>
       <button class="btn" onClick=${reset}>Palauta oletusarvot</button></section>
+    <section class="panel" style=${{gridColumn:'1/-1'}}><div class="ptitle"><h2>Versiotiedot</h2><span class="tag">Versio ${VERSION} · ${BUILD}</span></div>
+      <table class="cop"><thead><tr><th>Versio</th><th style=${{textAlign:'left'}}>Päivä</th><th style=${{textAlign:'left'}}>Muutokset</th></tr></thead><tbody>
+        ${CHANGES.map(([v,d,c])=>html`<tr key=${v}><td>${v}</td><td style=${{textAlign:'left',whiteSpace:'nowrap'}}>${d}</td><td style=${{textAlign:'left'}}>${c}</td></tr>`)}</tbody></table>
+      <p class="note">Tietolähteet: pörssihinta spot-hinta.fi ja porssisahko.net, sää Open-Meteo, siirtohinnat yhtiöiden hinnastoista ja myyntituotteet vertailusivuilta (haettu 27.11.2026). Lähdekoodi: github.com/rextherunt77/heating-comparison.</p></section>
   </div>`;
 }
 
