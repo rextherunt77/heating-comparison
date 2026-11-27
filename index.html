@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heating Comparison</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lämmitys">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -481,6 +489,7 @@ function App(){
     <nav class="bnav" aria-label="Sivut">${[['vertailu','Vertailu','M4 20h16M6 16V9m6 7V4m6 12v-5'],['aikajana','Aikajana','M3 17l5-6 4 3 6-8 3 3M3 21h18'],['asetukset','Asetukset','M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4']].map(([k,l,d])=>html`<button key=${k} aria-current=${page===k} onClick=${()=>{go(k);scrollTo(0,0)}}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${d}/></svg>${l}</button>`)}</nav>
   </div>`;
 }
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.__ok=1;ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 }
 </script>
