@@ -66,6 +66,8 @@ select{width:100%;text-align:left}
 .big{text-align:right;white-space:nowrap}.big .v{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.05}.big .u{color:var(--mut);font-size:14px}
 .res.win .big .u{color:#b9e8cd}
 .save{color:var(--mut);font-size:14px;grid-column:2/-1}.res.win .save{color:#d4f5e2}
+.fig,.fig+div{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.recharts-wrapper,.recharts-surface,.recharts-wrapper *:focus{outline:none!important}
 .fig{height:clamp(320px,48vw,460px);margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
@@ -106,8 +108,8 @@ select{width:100%;text-align:left}
 const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
-const VERSION='1.2.1',BUILD='28.11.2026';
-const CHANGES=[['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona'],
+const VERSION='1.2.2',BUILD='28.11.2026';
+const CHANGES=[['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio']];
 const KEY='lammitys-asetukset-v2';
@@ -235,7 +237,7 @@ function Hours({hours,s}){
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${t=>hkiH(t)===0?(narrow?dayL(t).split(' ')[1]:dayL(t)):hm(t).slice(0,2)} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} allowDecimals=${false}
           label=${{value:'snt/kWh',angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} content=${html`<${HourTip} s=${s}/>`} cursor=${{fill:'rgba(255,255,255,.06)'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${HourTip} s=${s}/>`} cursor=${{fill:'rgba(255,255,255,.06)'}}/>
         <${R.ReferenceLine} y=${0} stroke="#4a505c"/>
         <${R.Bar} dataKey="spot" isAnimationActive=${false}>${hours.map(h=>html`<${R.Cell} key=${h.t} fill=${KIND[h.best].c} fillOpacity=${h.t+HOUR<=now?0.4:1}/>`)}</${R.Bar}>
         <${R.Line} dataKey="lim" type="stepAfter" stroke="#fff" strokeWidth=${2} strokeDasharray="5 4" dot=${false} isAnimationActive=${false}/>
@@ -335,12 +337,12 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
           label=${{value:'Ulkolämpötila °C',position:'insideBottom',offset:-14,fill:'#8b93a1',fontSize:13}}/>
         <${R.YAxis} domain=${[yMin,yMax]} tickCount=${Math.min(12,(yMax-yMin)/5+1)} allowDecimals=${false} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${48}
           label=${{value:'Spot snt/kWh',angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} content=${html`<${Tip} s=${s} night=${nightNow}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Tip} s=${s} night=${nightNow}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
         <${R.ReferenceLine} y=${0} stroke="#4a505c"/>
         <${R.Area} dataKey="ilpN" stroke="none" fill=${C.n} fillOpacity=${0.08} isAnimationActive=${false} baseValue=${yMin}/>
-        <${R.Line} dataKey="ilpN" stroke=${C.n} strokeWidth=${3} dot=${false} isAnimationActive=${false} name="ILP yö"/>
-        <${R.Line} dataKey="ilpD" stroke=${C.d} strokeWidth=${3} strokeDasharray="7 5" dot=${false} isAnimationActive=${false} name="ILP päivä"/>
-        ${showDir&&html`<${R.Line} dataKey="dir" stroke=${C.e} strokeWidth=${2.5} dot=${false} isAnimationActive=${false} name="Suora"/>`}
+        <${R.Line} dataKey="ilpN" stroke=${C.n} strokeWidth=${3} dot=${false} activeDot=${false} isAnimationActive=${false} name="ILP yö"/>
+        <${R.Line} dataKey="ilpD" stroke=${C.d} strokeWidth=${3} strokeDasharray="7 5" dot=${false} activeDot=${false} isAnimationActive=${false} name="ILP päivä"/>
+        ${showDir&&html`<${R.Line} dataKey="dir" stroke=${C.e} strokeWidth=${2.5} dot=${false} activeDot=${false} isAnimationActive=${false} name="Suora"/>`}
         <${R.ReferenceLine} x=${tX} stroke=${C.m} strokeOpacity=${0.5} strokeDasharray="3 3"/>
         <${R.ReferenceDot} x=${tX} y=${spot} r=${8} fill=${C.m} stroke="#fff" strokeWidth=${2}/>
       </${R.ComposedChart}></${R.ResponsiveContainer}></div>
@@ -380,15 +382,15 @@ function Timeline({hours,s}){
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${fmt} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} domain=${[0,yMax]} allowDataOverflow=${true} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} label=${{value:'snt/kWh lämpöä',angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} content=${html`<${TLTip} names=${names} s=${s}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
-        <${R.Line} dataKey="min" type="stepAfter" stroke="#3ddc84" strokeOpacity=${0.28} strokeWidth=${14} dot=${false} isAnimationActive=${false} legendType="none"/>
-        ${vis.map(k=>html`<${R.Line} key=${k} dataKey=${k} type="stepAfter" stroke=${MC[k]} strokeWidth=${k==='p1'?2:2.5} strokeDasharray=${k==='p1'?'6 4':undefined} dot=${false} activeDot=${{r:4}} isAnimationActive=${false}/>`)}
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${TLTip} names=${names} s=${s}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
+        <${R.Line} dataKey="min" type="stepAfter" stroke="#3ddc84" strokeOpacity=${0.28} strokeWidth=${14} dot=${false} activeDot=${false} isAnimationActive=${false} legendType="none"/>
+        ${vis.map(k=>html`<${R.Line} key=${k} dataKey=${k} type="stepAfter" stroke=${MC[k]} strokeWidth=${k==='p1'?2:2.5} strokeDasharray=${k==='p1'?'6 4':undefined} dot=${false} activeDot=${false} isAnimationActive=${false}/>`)}
         ${nowT&&data.some(r=>r.t===nowT)&&html`<${R.ReferenceLine} x=${nowT} stroke=${C.m} strokeWidth=${2} label=${{value:'Nyt',position:'top',fill:C.m,fontSize:13,fontWeight:700}}/>`}
       </${R.ComposedChart}></${R.ResponsiveContainer}></div>
     <div style=${{height:44}}><${R.ResponsiveContainer} width="100%" height="100%">
       <${R.BarChart} data=${data} syncId="tl" margin=${{top:0,right:12,bottom:0,left:48}} barCategoryGap=${0}>
         <${R.XAxis} dataKey="t" hide=${true}/><${R.YAxis} hide=${true} domain=${[0,1]}/>
-        <${R.Tooltip} content=${()=>null} cursor=${{fill:'rgba(255,255,255,.15)'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${()=>null} cursor=${{fill:'rgba(255,255,255,.15)'}}/>
         <${R.Bar} dataKey="one" isAnimationActive=${false}>${data.map(r=>html`<${R.Cell} key=${r.t} fill=${MC[r.best]} fillOpacity=${r.t+HOUR<=now?0.45:1}/>`)}</${R.Bar}>
       </${R.BarChart}></${R.ResponsiveContainer}></div>
     <p class="note">Alin nauha: halvin lämmitysmuoto kunakin tuntina. Napauta lämmitysmuotoa piilottaaksesi tai näyttääksesi sen. Pumppujen hinta lasketaan kunkin tunnin lämpötilaennusteella.</p>
