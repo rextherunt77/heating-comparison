@@ -106,8 +106,8 @@ select{width:100%;text-align:left}
 const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
-const VERSION='1.2.0',BUILD='28.11.2026';
-const CHANGES=[['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona'],
+const VERSION='1.2.1',BUILD='28.11.2026';
+const CHANGES=[['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio']];
 const KEY='lammitys-asetukset-v2';
@@ -352,7 +352,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
 
 
 const MC={brik:'#8fb2ff',p0:'#ff8a00',p1:'#ffc35a',wood:'#3ddc84',takka:'#1f9e5a',dir:'#c9d1dc'};
-function TLTip({active,payload,names}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;
+function TLTip({active,payload,names,s}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;
   const list=Object.keys(names).filter(k=>p[k]!=null).sort((a,b)=>p[a]-p[b]);
   return html`<div class="tt"><b>${dayL(p.t)} klo ${hm(p.t)}</b><br/>Spot ${f(p.spot)} snt · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/>
     ${list.map((k,i)=>html`<span key=${k} style=${{color:MC[k],fontWeight:i?400:800}}>${i?'':'★ '}${names[k]}: ${f(p[k])} snt/kWh</span><br/>`)}</div>`}
@@ -380,7 +380,7 @@ function Timeline({hours,s}){
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${fmt} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} domain=${[0,yMax]} allowDataOverflow=${true} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} label=${{value:'snt/kWh lämpöä',angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} content=${html`<${TLTip} names=${names}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
+        <${R.Tooltip} content=${html`<${TLTip} names=${names} s=${s}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
         <${R.Line} dataKey="min" type="stepAfter" stroke="#3ddc84" strokeOpacity=${0.28} strokeWidth=${14} dot=${false} isAnimationActive=${false} legendType="none"/>
         ${vis.map(k=>html`<${R.Line} key=${k} dataKey=${k} type="stepAfter" stroke=${MC[k]} strokeWidth=${k==='p1'?2:2.5} strokeDasharray=${k==='p1'?'6 4':undefined} dot=${false} activeDot=${{r:4}} isAnimationActive=${false}/>`)}
         ${nowT&&data.some(r=>r.t===nowT)&&html`<${R.ReferenceLine} x=${nowT} stroke=${C.m} strokeWidth=${2} label=${{value:'Nyt',position:'top',fill:C.m,fontSize:13,fontWeight:700}}/>`}
@@ -458,6 +458,8 @@ function Settings({s,set,reset}){
   </div>`;
 }
 
+class Guard extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return{e}}
+  render(){return this.state.e?html`<section class="panel"><h2>Tämä näkymä kaatui</h2><p class="note warn">${String(this.state.e.message||this.state.e)}</p><button class="btn" onClick=${()=>this.setState({e:null})}>Yritä uudelleen</button></section>`:this.props.children}}
 function App(){
   const[s,setS]=useState(load);
   const set=useCallback(p=>setS(o=>{const n={...o,...p};store(n);return n}),[]);
@@ -491,9 +493,9 @@ function App(){
   return html`<div class="wrap">
     <header><div><div class="brand">HEATING<b>COMPARISON</b></div><div class="sub">Ilmalämpöpumput, leivinuuni vai suora sähkö · ${s.city||'oma sijainti'}</div></div>
       </header>
-    ${page==='vertailu'?html`<${Compare} hours=${hours} pi=${pi} setPi=${setPi} s=${s} set=${set} live=${live} loading=${loading} refresh=${refresh} clock=${clock} sim=${sim} setSim=${setSim} simNight=${simNight} setSimNight=${setSimNight}/>`
+    <${Guard} key=${page}>${page==='vertailu'?html`<${Compare} hours=${hours} pi=${pi} setPi=${setPi} s=${s} set=${set} live=${live} loading=${loading} refresh=${refresh} clock=${clock} sim=${sim} setSim=${setSim} simNight=${simNight} setSimNight=${setSimNight}/>`
       :page==='aikajana'?html`<${Timeline} hours=${hours} s=${s}/>`
-      :html`<${Settings} s=${s} set=${set} reset=${()=>{setS(DEF);store(DEF)}}/>`}
+      :html`<${Settings} s=${s} set=${set} reset=${()=>{setS(DEF);store(DEF)}}/>`}</${Guard}>
     <nav class="bnav" aria-label="Sivut">${[['vertailu','Vertailu','M4 20h16M6 16V9m6 7V4m6 12v-5'],['aikajana','Aikajana','M3 17l5-6 4 3 6-8 3 3M3 21h18'],['asetukset','Asetukset','M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4']].map(([k,l,d])=>html`<button key=${k} aria-current=${page===k} onClick=${()=>{go(k);scrollTo(0,0)}}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${d}/></svg>${l}</button>`)}</nav>
   </div>`;
 }
