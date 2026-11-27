@@ -120,10 +120,10 @@ const MODELS=[
  {id:'lgn',n:'LG Nordic Prestige 09',short:'LG Nordic 09',c7:5.0,est:1,src:EST},
  {id:'sam',n:'Samsung WindFree Nordic 09',short:'WindFree Nordic',c7:4.8,est:1,src:EST},
  {id:'gree',n:'Gree Amber Nordic 09',short:'Gree Amber 09',c7:4.6,est:1,src:EST}];
-const DEF={trId:'savon-a',trType:'dn',city:'Siilinjärvi',lat:63.075,lon:27.66,saleType:'spot',seller:'pks-priima',fixedPrice:12,night:3.10,day:9.10,tax:2.92,margin:0.46,woodType:'koivu',wood:75,energy:1010,eff:85,effT:75,brPrice:4.99,brKg:10,brKwh:5.3,brStove:'eff',
+const DEF={trId:'savon-a',trType:'season',city:'Siilinjärvi',lat:63.075,lon:27.66,saleType:'spot',seller:'pks-priima',fixedPrice:12,night:3.10,day:9.10,tax:2.92,margin:0.46,woodType:'koivu',wood:75,energy:1010,eff:85,effT:75,brPrice:4.99,brKg:10,brKwh:5.3,brStove:'eff',
   pumps:[{name:'MSZ-LN25VGW',model:'mlnn25',cop:[[7,5.2],[0,4.2],[-7,3.5],[-15,2.8],[-20,2.3],[-25,1.9]]},
    {name:'MSZ-LN35VGW',model:'mlnn35',cop:[[7,4.7],[0,3.8],[-7,3.2],[-15,2.5],[-20,2.1],[-25,1.7]]}],simSpot:8,simTemp:-5};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s?{...DEF,...s}:DEF}catch(e){return DEF}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));const r=s?{...DEF,...s}:DEF;if(r.trId==='savon-a')r.trType='season';return r}catch(e){return DEF}};
 const store=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 const f=(n,d=2)=>n==null||!isFinite(n)?'–':n.toLocaleString('fi-FI',{minimumFractionDigits:d,maximumFractionDigits:d});
 const copAt=(T,pts)=>{const p=[...pts].sort((a,b)=>a[0]-b[0]);if(T<=p[0][0])return p[0][1];if(T>=p.at(-1)[0])return p.at(-1)[1];
@@ -151,7 +151,7 @@ const DSO={pks:'PKS Sähkönsiirto',savon:'Savon Voima Verkko',elenia:'Elenia',j
 const T=(d,id,n,type,hi,lo,fee,v)=>({id:d+'-'+id,dso:d,n,type,hi,lo:lo??hi,fee,v});
 const TARIFFS=[
  T('pks','y','Yleissiirto yksiaika','flat',5.463,null,42.00,'1.8.2026'),T('pks','k','Yleissiirto vuodenaika','season',7.491,2.323,61.84,'1.8.2026'),T('pks','a','Yleissiirto päivä-yö','dn',5.837,2.279,61.84,'1.8.2026'),
- T('savon','y','Yleissähkö','flat',5.20,null,36.80,'1.4.2026'),T('savon','a','Aikasähkö (antamasi arvot)','dn',9.10,3.10,39.60,'1.4.2026'),
+ T('savon','y','Yleissähkö','flat',5.20,null,36.80,'1.4.2026'),T('savon','a','Aikasähkö (talviarkipäivä / muu aika)','season',9.10,3.10,39.60,'1.4.2026'),
  T('elenia','y','Yleissiirto','flat',5.89,null,22.79,'1.12.2026'),T('elenia','a','Yösiirto','dn',4.53,2.76,39.58,'1.12.2026'),T('elenia','k','Vuodenaikasiirto','season',5.56,2.76,47.10,'1.12.2026'),
  T('jse','y','Yleissähkön siirto','flat',5.49,null,47.55,'1.7.2026'),T('jse','a','Yösähkön siirto','dn',4.68,3.06,81.21,'1.7.2026'),T('jse','k','Vuodenaikasähkön siirto','season',6.06,3.58,81.21,'1.7.2026'),
  T('kuopio','y','Yleissiirto','flat',3.21,null,6.78,'1.7.2026'),T('kuopio','a','Aikasiirto (+ tehomaksu 1,32 €/kW/kk)','dn',2.27,1.36,12.32,'1.7.2026'),
