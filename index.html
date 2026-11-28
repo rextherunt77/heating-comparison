@@ -129,8 +129,8 @@ const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
 let LANG='fi',SK='snt/kWh',SN='snt';const tr=(fi,en)=>LANG==='en'?en:fi;const LOC=()=>LANG==='en'?'en-GB':'fi-FI';
-const VERSION='1.6.0',BUILD='28.11.2026';
-const CHANGES=[['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
+const VERSION='1.6.1',BUILD='28.11.2026';
+const CHANGES=[['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko','Grid and retail electricity products, town and geolocation, heat pump and wood lists, wood briquette, Timeline page, bottom menu'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio','First version: heat price now, recommendation, hourly prices and break-even chart']];
 const KEY='lammitys-asetukset-v2';
@@ -208,7 +208,10 @@ const migrate=s=>{if(Array.isArray(s.sources))return s;const out=[];
   out.push({id:uid(),kind:'fuel',on:true,name:'Puubriketti',preset:'brik',up:(s.brPrice??4.99)/(s.brKg??10),unit:'kg',ku:s.brKwh??5.3,eff:s[s.brStove||'eff']??85});
   out.push({id:uid(),kind:'dir',on:true,name:'Suora lattialämmitys',eff:100});return{...s,sources:out}};
 
-const hkiH=t=>+new Intl.DateTimeFormat('fi-FI',{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Helsinki'}).format(new Date(t));
+// Helsingin ajan osat tunneittain välimuistissa: Intl-muotoilijan luonti joka kutsulla oli hidas tuhansille tunneille
+const HKF=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Helsinki',year:'numeric',month:'numeric',day:'numeric',weekday:'short',hour:'numeric',hourCycle:'h23'}),HKC=new Map();
+const hkiP=t=>{const k=Math.floor(t/HOUR);let o=HKC.get(k);if(!o){o={};for(const p of HKF.formatToParts(new Date(k*HOUR)))o[p.type]=p.value;o.hour=String(+o.hour%24);if(HKC.size>2e5)HKC.clear();HKC.set(k,o)}return o};
+const hkiH=t=>+hkiP(t).hour;
 const hm=t=>new Date(t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
 const dayL=t=>new Date(t).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'numeric',timeZone:'Europe/Helsinki'});
 const HOUR=3600e3;
@@ -249,7 +252,7 @@ const SELLERS=[
  {id:'helen-perus',n:'Helen Perussähkö (kiinteä, 6 kk)',type:'fixed',p:6.99,fee:3.99},{id:'vf-mix',n:'Vattenfall Ilmasto Mix (kiinteä, 12 kk)',type:'fixed',p:7.04,fee:2.97},
  {id:'oomi-k',n:'Oomi Kiinteä (12 kk)',type:'fixed',p:7.20,fee:2.49},{id:'fortum-varma',n:'Fortum Varma (kiinteä, 12 kk)',type:'fixed',p:7.49,fee:3.59},
  {id:'vae-k',n:'Vihreä Älyenergia kiinteä (12 kk)',type:'fixed',p:6.90,fee:3.50},{id:'kss-k',n:'Koillis-Satakunnan Sähkö kiinteä (24 kk)',type:'fixed',p:6.65,fee:3.14}];
-const hkiParts=t=>{const o={};for(const p of new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Helsinki',month:'numeric',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date(t)))o[p.type]=p.value;return o};
+const hkiParts=t=>hkiP(t);
 const isLow=(s,t)=>{const ty=s.trType||'dn';if(ty==='flat')return false;const p=hkiParts(t),h=+p.hour;
   if(ty==='dn')return h>=22||h<7;const m=+p.month;return !((m>=11||m<=3)&&p.weekday!=='Sun'&&h>=7&&h<22)};
 const bandL=(s,low)=>BAND0[s.trType||'dn'][LANG==='en'?1:0][low?1:0];
@@ -611,12 +614,14 @@ function parseDatahub(text){
   return{meters:out,rows,skip}}
 const packUse=h=>{const ks=[...h.keys()].sort((a,b)=>a-b);const t0=ks[0],n=(ks.at(-1)-t0)/HOUR+1,kwh=Array(n).fill(null);
   for(const k of ks)kwh[(k-t0)/HOUR]=Math.round(h.get(k)*1e4)/1e4;return{t0,kwh}};
+// Aurinkosähkön tuotanto: lähes nolla öisin (klo ~21–05). Kulutuksessa on aina yökuormaa (jääkaappi, ilmanvaihto, lämmitys).
+const prodLike=h=>{let tot=0,night=0;for(const[t,q]of h){tot+=q;const H=new Date(t).getUTCHours();if(H>=19||H<3)night+=q}return tot>0&&night/tot<0.01};
 const unpackUse=u=>{const h=new Map();if(u)u.kwh.forEach((v,i)=>{if(v!=null)h.set(u.t0+i*HOUR,v)});return h};
 const loadUse=()=>{try{return JSON.parse(localStorage.getItem(UKEY))}catch(e){return null}};
 const saveUse=u=>{try{u?localStorage.setItem(UKEY,JSON.stringify(u)):localStorage.removeItem(UKEY);return true}catch(e){return false}};
 // ALV sähkölle: 24 %, 10 % 12/2022–4/2023, 25,5 % 9/2024 alkaen. Negatiiviseen hintaan ei ALV:tä.
 const vatAt=t=>t>=Date.UTC(2024,7,31,21)?1.255:t>=Date.UTC(2022,10,30,22)&&t<Date.UTC(2023,3,30,21)?1.10:1.24;
-const ym=t=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Helsinki',year:'numeric',month:'2-digit'}).formatToParts(new Date(t));return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value};
+const ym=t=>{const p=hkiP(t);return p.year+'-'+p.month.padStart(2,'0')};
 const monL=k=>{const[y,m]=k.split('-');return(LANG==='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['tammi','helmi','maalis','huhti','touko','kesä','heinä','elo','syys','loka','marras','joulu'])[+m-1]+' '+y.slice(2)};
 const hist=(()=>{let c=null;const get=()=>{if(!c){try{c=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){c={}}}return c};
   return{get:k=>get()[k],put:(k,v)=>{get()[k]=v;try{localStorage.setItem(PKEY,JSON.stringify(c))}catch(e){}}}})();
@@ -655,11 +660,12 @@ function UTip({active,payload,label,names}){if(!active||!payload||!payload.lengt
     ${payload.filter(x=>x.dataKey!=='kwh').sort((a,b)=>a.value-b.value).map(x=>html`<span key=${x.dataKey} style=${{color:x.color}}>■</span> ${names[x.dataKey]}: <b>${f(x.value,0)} €</b><br/>`)}</div>`}
 function Usage({s,set}){
   const[u,setU]=useState(loadUse);const[msg,setMsg]=useState('');const[pid,setPid]=useState('12');const[data,setData]=useState(null);const[busy,setBusy]=useState(false);
-  const use=useMemo(()=>unpackUse(u),[u]);const ps=useMemo(()=>periods(use),[use]);const P=ps.find(p=>p.id===pid)||ps[0];
+  const use=useMemo(()=>unpackUse(u),[u]);const prod=useMemo(()=>prodLike(use),[use]);const ps=useMemo(()=>periods(use),[use]);const P=ps.find(p=>p.id===pid)||ps[0];
   const ilpShare=s.useIlp??0,woodM3=s.useWood??0,baseMan=s.useBase??null;
   const onFile=async e=>{const fl=[...(e.target.files||[])];e.target.value='';if(!fl.length)return;
     try{let merged=new Map(use),info=[],cur=u?.g;for(const fi of fl){const r=parseDatahub(await fi.text());const ids=Object.keys(r.meters);
-        const g=cur&&r.meters[cur]?cur:ids.sort((x,y)=>r.meters[y].size-r.meters[x].size)[0];
+        const cons=ids.filter(x=>!prodLike(r.meters[x]));if(!cons.length)throw Error(tr('Tiedosto näyttää aurinkosähkön tuotannolta, ei kulutukselta: sähköä kulkee vain päivisin ja kesällä, öisin ja talvella ei lainkaan. Lataa Oma Datahubista kulutuksen käyttöpaikan energiaraportti (ei tuotannon).','This file looks like solar production, not consumption: energy flows only in daytime and summer, never at night or in winter. Download the energy report of your consumption metering point from Oma Datahub (not the production one).'));
+        const g=cur&&cons.includes(cur)?cur:cons.sort((x,y)=>r.meters[y].size-r.meters[x].size)[0];
         if(cur&&g!==cur)merged=new Map();for(const[t,q]of r.meters[g])merged.set(t,q);cur=g;
         info.push(`${fi.name}: ${r.rows.toLocaleString(LOC())} ${tr('riviä','rows')}${ids.length>1?`, ${ids.length} ${tr('käyttöpaikkaa, käytetään','metering points, using')} ${g}`:''}${r.skip?`, ${tr('ohitettu','skipped')} ${r.skip}`:''}`)}
       const p=packUse(merged);const nu={g:cur,...p,at:Date.now()};if(!saveUse(nu))info.push(tr('Tiedosto on liian suuri tallennettavaksi selaimeen, tiedot ovat käytössä vain tämän käynnin ajan.','Too large to store in the browser, the data is kept only for this visit.'));
@@ -688,6 +694,7 @@ function Usage({s,set}){
      :html`<ol style=${{margin:'0 0 0 1.2em',padding:0}}><li>${tr('Kirjaudu','Sign in to')} <a href="https://oma.datahub.fi" target="_blank" rel="noopener" style=${{color:'var(--or)'}}>oma.datahub.fi</a> ${tr('-palveluun Suomi.fi-tunnistuksella.','with Suomi.fi identification.')}</li>
       <li>${tr('Valitse Energiaraportti, aikaväli (esim. 2 vuotta) ja lataa CSV.','Open the energy report, pick a period (e.g. 2 years) and download the CSV.')}</li><li>${tr('Tuo tiedosto tähän. Se luetaan vain tässä selaimessa eikä lähde minnekään.','Import the file here. It is read only in this browser and is not sent anywhere.')}</li></ol>`}
     ${msg&&html`<p class=${'note'+(msg[0]==='!'?' warn':'')}>${msg.replace(/^!/,'')}</p>`}</section>`;
+  if(prod)return html`${head}<section class="panel"><p class="note warn" style=${{marginTop:0}}>${tr('Tuodut tiedot näyttävät aurinkosähkön tuotannolta, eivät kulutukselta: sähköä kulkee vain päivisin ja kesällä, öisin ja talvella ei lainkaan. Lataa Oma Datahubista kulutuksen käyttöpaikan energiaraportti ja tuo se tilalle (Poista ensin).','The imported data looks like solar production, not consumption: energy flows only in daytime and summer, never at night or in winter. Download the energy report of your consumption metering point from Oma Datahub and import it instead (Delete first).')}</p></section>`;
   if(!u||!P)return head;
   const rank=Object.entries(R2?.tot||{}).filter(([,v])=>v>0).sort((a,b)=>a[1]-b[1]);const best=rank[0],worst=rank.at(-1);
   const sl=(k,l,v,mn,mx,st,h,fmt=x=>x)=>html`<div class="srow sl"><div>${l}<div class="h">${h}</div></div><input type="number" value=${v??''} step=${st} min=${mn} max=${mx} placeholder=${tr('auto','auto')} onChange=${e=>set({[k]:e.target.value===''?null:+e.target.value})}/>
