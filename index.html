@@ -88,6 +88,10 @@ select{width:100%;text-align:left}
 .fig{height:clamp(320px,48vw,460px);margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.tipbox{background:var(--card2);border-radius:10px;margin:0 0 8px;font-size:14px;line-height:1.55}
+.tipbox:empty{display:flex;align-items:center;justify-content:center;color:var(--mut)}.tipbox:empty::before{content:attr(data-hint);padding:0 12px;text-align:center}
+.tipbox .tt{background:none;border:0;padding:8px 12px}
+.ttl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.ttl>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt{background:#111318;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55}
 .tt b{font-size:15px}
 .verdict{font-size:16px;margin-top:10px}
@@ -144,8 +148,8 @@ const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
 let LANG='fi',SK='snt/kWh',SN='snt';const tr=(fi,en)=>LANG==='en'?en:fi;const LOC=()=>LANG==='en'?'en-GB':'fi-FI';
-const VERSION='1.8.0',BUILD='28.11.2026';
-const CHANGES=[['1.8.0','28.11.2026','Oma logo ja kuvakkeet, käyttöohje (?-nappi) ja esittelykierros uusille käyttäjille','App logo and icons, user manual (? button) and a guided tour for new users'],['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
+const VERSION='1.8.1',BUILD='28.11.2026';
+const CHANGES=[['1.8.1','28.11.2026','Kaavioiden tiedot näytetään kaavion yläpuolella eivätkä peitä viivoja','Chart details are shown above the chart instead of covering the lines'],['1.8.0','28.11.2026','Oma logo ja kuvakkeet, käyttöohje (?-nappi) ja esittelykierros uusille käyttäjille','App logo and icons, user manual (? button) and a guided tour for new users'],['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko','Grid and retail electricity products, town and geolocation, heat pump and wood lists, wood briquette, Timeline page, bottom menu'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio','First version: heat price now, recommendation, hourly prices and break-even chart']];
 const KEY='lammitys-asetukset-v2';
@@ -217,7 +221,7 @@ const activeSrc=s=>(s.sources||[]).filter(x=>x.on!==false);
 const kIdx=(s,id)=>{const L=s.sources||[];const x=L.find(y=>y.id===id);return x?L.filter(y=>y.kind===x.kind).indexOf(x):0};
 const colorOf=(s,id)=>{const x=(s.sources||[]).find(y=>y.id===id);const p=KC[x?x.kind:'dir'];return p[kIdx(s,id)%p.length]};
 const kindGroup=src=>src?(src.kind==='ilp'?'ilp':src.id):'';
-const migrate=s=>{if(Array.isArray(s.sources))return s;const out=[];
+const migrate=s=>{if(Array.isArray(s.sources)||!Array.isArray(s.pumps))return s;const out=[];
   (s.pumps||[]).forEach(p=>out.push({id:uid(),kind:'ilp',on:true,name:'ILP '+p.name,model:p.model||'custom',cop:p.cop}));
   out.push({id:uid(),kind:'wood',on:true,name:'Leivinuuni',eff:s.eff??85});out.push({id:uid(),kind:'wood',on:true,name:'Takka',eff:s.effT??75});
   out.push({id:uid(),kind:'fuel',on:true,name:'Puubriketti',preset:'brik',up:(s.brPrice??4.99)/(s.brKg??10),unit:'kg',ku:s.brKwh??5.3,eff:s[s.brStove||'eff']??85});
@@ -278,12 +282,14 @@ function costs(s,spot,temp,low){const act=activeSrc(s);const o={};act.forEach(x=
   let lim=null;if(fuels.length&&pumps.length){const ref=Math.min(...fuels.map(x=>o[x.id]));const cop=Math.max(...pumps.map(x=>copOf(x,temp)));
     lim=ref*cop-((low?s.night:s.day)+s.tax+s.margin)}
   return{o,best,lim}}
+function Ext({el,C,...p}){return el?ReactDOM.createPortal(html`<${C} ...${p}/>`,el):null}
 function HourTip({active,payload,s}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;const src=s.sources.find(x=>x.id===p.best);
   return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b>${p.t<=Date.now()&&Date.now()<p.t+HOUR?tr(' (nyt)',' (now)'):''}<br/>
     Spot ${f(p.spot)} ${SK} · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/>
     <span style=${{color:colorOf(s,p.best)}}>${tr('Halvin','Cheapest')}: ${src?src.name:'–'}, ${f(p.cost)} ${SK}</span>
     ${p.lim!=null&&html`<br/>${tr('Lämpöpumppu voittaa polttoaineen, kun spot alle','Heat pump beats fuel when spot is below')} ${f(p.lim)}`}</div>`}
 function Hours({hours,s}){
+  const[tb,setTb]=useState(null);
   if(!hours.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Pörssisähkö tunneittain','Spot price by hour')}</h2></div>
     <p class="note" style=${{marginTop:0}}>${tr('Tuntihinnat (eilinen, tämä päivä ja huominen) näkyvät, kun hinnat saadaan haettua. claude.ai:n artifact-näkymä estää yhteydet ulkoisiin rajapintoihin, joten avaa sovellus GitHub Pagesista nähdäksesi ne.','Hourly prices (yesterday, today and tomorrow) appear once they are fetched. The claude.ai artifact view blocks connections to outside services, so open the app from GitHub Pages to see them.')}</p></section>`;
   const byId=Object.fromEntries(s.sources.map(x=>[x.id,x]));const nm=id=>byId[id]?byId[id].name:'–';
@@ -305,13 +311,14 @@ function Hours({hours,s}){
     <div class="legend">${used.map(k=>html`<span key=${k}><i style=${{background:colorOf(s,k),height:10}}></i>${nm(k)} ${tr('halvin','cheapest')}</span>`)}
       ${hasLim&&html`<span><i style=${{background:'repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 8px)'}}></i>${tr('Lämpöpumpun kannattavuusraja','Heat pump break-even')}</span>`}
       <span><i style=${{background:C.m}}></i>${tr('Nyt','Now')}</span></div>
+    <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:innerWidth<600?156:116}}></div>
     <div class="fig"><${R.ResponsiveContainer} width="100%" height="100%">
       <${R.ComposedChart} data=${hours} margin=${{top:18,right:12,bottom:4,left:4}} barCategoryGap=${1}>
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${t=>hkiH(t)===0?(narrow?dayL(t).split(' ')[1]:dayL(t)):hm(t).slice(0,2)} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} allowDecimals=${false}
           label=${{value:SK,angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${HourTip} s=${s}/>`} cursor=${{fill:'rgba(255,255,255,.06)'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Ext} el=${tb} C=${HourTip} s=${s}/>`} cursor=${{fill:'rgba(255,255,255,.06)'}}/>
         <${R.ReferenceLine} y=${0} stroke="#4a505c"/>
         <${R.Bar} dataKey="spot" isAnimationActive=${false}>${hours.map(h=>html`<${R.Cell} key=${h.t} fill=${colorOf(s,h.best)} fillOpacity=${h.t+HOUR<=now?0.4:1}/>`)}</${R.Bar}>
         ${hasLim&&html`<${R.Line} dataKey="lim" type="stepAfter" stroke="#fff" strokeWidth=${2} strokeDasharray="5 4" dot=${false} activeDot=${false} isAnimationActive=${false}/>`}
@@ -338,6 +345,7 @@ function Tip({active,payload,s,night,refName}){
 }
 
 function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,simNight,setSimNight,go}){
+  const[tb,setTb]=useState(null);
   const nightNow=sim?simNight:isLow(s,Date.now());
   const spot=(sim||live.spot==null)?s.simSpot:live.spot;
   const temp=(sim||live.temp==null)?s.simTemp:live.temp;
@@ -406,6 +414,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
       <span><i style=${{background:C.n}}></i>${P.name}, ${bandL(s,true).toLowerCase()}</span>${s.trType!=='flat'&&html`<span><i style=${{background:C.d}}></i>${P.name}, ${bandL(s,false).toLowerCase()}</span>`}
       ${dirSrc&&html`<span><i style=${{background:C.e,opacity:showDir?1:.3}}></i>${dirSrc.name} (${bandL(s,nightNow).toLowerCase()})${showDir?'':tr(': ei koskaan halvempi',': never cheaper')}</span>`}
       <span><i style=${{background:C.m,height:10,width:10,borderRadius:5}}></i>${tr('Nykyinen tilanne','Current situation')}</span></div>
+    <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:innerWidth<600?196:152}}></div>
     <div class="fig"><${R.ResponsiveContainer} width="100%" height="100%">
       <${R.ComposedChart} data=${data} margin=${{top:16,right:16,bottom:22,left:4}}>
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4"/>
@@ -413,7 +422,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
           label=${{value:tr('Ulkolämpötila °C','Outdoor temperature °C'),position:'insideBottom',offset:-14,fill:'#8b93a1',fontSize:13}}/>
         <${R.YAxis} domain=${[yMin,yMax]} tickCount=${Math.min(12,(yMax-yMin)/5+1)} allowDecimals=${false} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${48}
           label=${{value:'Spot '+SK,angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Tip} s=${s} night=${nightNow} refName=${ref.n}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Ext} el=${tb} C=${Tip} s=${s} night=${nightNow} refName=${ref.n}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
         <${R.ReferenceLine} y=${0} stroke="#4a505c"/>
         <${R.Area} dataKey="ilpN" stroke="none" fill=${C.n} fillOpacity=${0.08} isAnimationActive=${false} baseValue=${yMin} activeDot=${false}/>
         <${R.Line} dataKey="ilpN" stroke=${C.n} strokeWidth=${3} dot=${false} activeDot=${false} isAnimationActive=${false}/>
@@ -430,11 +439,11 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
 
 function TLTip({active,payload,names,s}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;
   const list=Object.keys(names).filter(k=>p[k]!=null).sort((a,b)=>p[a]-p[b]);
-  return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b><br/>Spot ${f(p.spot)} ${SN} · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/>
-    ${list.map((k,i)=>html`<span key=${k} style=${{color:colorOf(s,k),fontWeight:i?400:800}}>${i?'':'★ '}${names[k]}: ${f(p[k])} ${SK}</span><br/>`)}</div>`}
+  return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b> · Spot ${f(p.spot)} ${SN} · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/><span class="h">${SK}</span>
+    <div class="ttl">${list.map((k,i)=>html`<span key=${k} style=${{color:colorOf(s,k),fontWeight:i?400:800}}><b style=${{fontWeight:i?600:800}}>${i?'':'★ '}${f(p[k])}</b> ${names[k]}</span>`)}</div></div>`}
 function Timeline({hours,s,go}){
   const act=activeSrc(s);const names=Object.fromEntries(act.map(x=>[x.id,x.name]));
-  const[hide,setHide]=useState({});const[range,setRange]=useState('all');
+  const[hide,setHide]=useState({});const[range,setRange]=useState('all');const[tb,setTb]=useState(null);
   if(!act.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Halvin lämmitys ajan mukaan','Cheapest heating over time')}</h2></div>
     <p class="note" style=${{marginTop:0}}>${tr('Lämmönlähteitä ei ole valittu.','No heat sources selected.')}</p><button class="btn pri" onClick=${()=>go('asetukset')}>${tr('Lisää lämmönlähteet','Add heat sources')}</button></section>`;
   if(!hours.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Halvin lämmitys ajan mukaan','Cheapest heating over time')}</h2></div>
@@ -453,12 +462,13 @@ function Timeline({hours,s,go}){
       <div class="tabs" role="group" aria-label=${tr('Aikaväli','Range')}>${[['12','12 h'],['24','24 h'],['all',tr('Kaikki','All')]].map(([k,l])=>html`<button key=${k} aria-current=${range===k} onClick=${()=>setRange(k)}>${l}</button>`)}</div></div>
     <p style=${{margin:'0 0 10px'}}>${tr('Lämmön hinta snt/kWh jokaiselle lämmönlähteellesi tunneittain. Vihreä vyö kulkee aina halvimman mukana. Tulevat tunnit:','Heat price in c/kWh for each of your heat sources by hour. The green band follows the cheapest. Coming hours:')} ${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${names[k]} ${v} h`).join(', ')||'–'}.</p>
     <div class="legend" style=${{gap:'6px'}}>${act.map(x=>x.id).map(k=>html`<button key=${k} class="btn" aria-pressed=${!hide[k]} style=${{opacity:hide[k]?.4:1,minHeight:40,display:'inline-flex',alignItems:'center',gap:8}} onClick=${()=>setHide(o=>({...o,[k]:!o[k]}))}><i style=${{background:colorOf(s,k),width:18,height:4,borderRadius:2,display:'inline-block'}}></i>${names[k]}</button>`)}</div>
+    <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:(innerWidth<600?100:74)+Math.ceil(act.length/2)*22}}></div>
     <div class="fig" style=${{height:'clamp(320px,46vw,440px)'}}><${R.ResponsiveContainer} width="100%" height="100%">
       <${R.ComposedChart} data=${data} syncId="tl" margin=${{top:18,right:12,bottom:0,left:4}}>
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${fmt} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} domain=${[0,yMax]} allowDataOverflow=${true} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} label=${{value:tr('snt/kWh lämpöä','c/kWh of heat'),angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
-        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${TLTip} names=${names} s=${s}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
+        <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Ext} el=${tb} C=${TLTip} names=${names} s=${s}/>`} cursor=${{stroke:'#8b93a1',strokeDasharray:'4 4'}}/>
         <${R.Line} dataKey="min" type="stepAfter" stroke="#3ddc84" strokeOpacity=${0.28} strokeWidth=${14} dot=${false} activeDot=${false} isAnimationActive=${false} legendType="none"/>
         ${vis.map(k=>{const d=kIdx(s,k)%2===1;return html`<${R.Line} key=${k} dataKey=${k} type="stepAfter" stroke=${colorOf(s,k)} strokeWidth=${d?2:2.5} strokeDasharray=${d?'6 4':undefined} dot=${false} activeDot=${false} isAnimationActive=${false}/>`})}
         ${nowT&&data.some(r=>r.t===nowT)&&html`<${R.ReferenceLine} x=${nowT} stroke=${C.m} strokeWidth=${2} label=${{value:tr('Nyt','Now'),position:'top',fill:C.m,fontSize:13,fontWeight:700}}/>`}
@@ -672,8 +682,9 @@ function periods(use){const ks=[...use.keys()];if(!ks.length)return[];const a=Ma
   o.push({id:'all',n:tr('Koko aineisto','All data'),a,b});return o}
 function UTip({active,payload,label,names}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;
   return html`<div class="tt"><b>${monL(label)}</b><br/>${tr('Sähkö','Electricity')} ${f(p.kwh,0)} kWh, ${tr('josta lämmitykseen','of which heating')} ~${f(p.hel,0)} kWh<br/>${tr('Lämpöä tarvittiin','Heat needed')} ~${f(p.q,0)} kWh · ${f(p.T,1)} °C<br/>
-    ${payload.filter(x=>x.dataKey!=='kwh').sort((a,b)=>a.value-b.value).map(x=>html`<span key=${x.dataKey} style=${{color:x.color}}>■</span> ${names[x.dataKey]}: <b>${f(x.value,0)} €</b><br/>`)}</div>`}
+    <div class="ttl">${payload.filter(x=>x.dataKey!=='kwh').sort((a,b)=>a.value-b.value).map(x=>html`<span key=${x.dataKey}><span style=${{color:x.color}}>■</span> ${names[x.dataKey]}: <b>${f(x.value,0)} €</b></span>`)}</div></div>`}
 function Usage({s,set}){
+  const[tb,setTb]=useState(null);
   const[u,setU]=useState(loadUse);const[msg,setMsg]=useState('');const[pid,setPid]=useState('12');const[data,setData]=useState(null);const[busy,setBusy]=useState(false);
   const use=useMemo(()=>unpackUse(u),[u]);const prod=useMemo(()=>prodLike(use),[use]);const ps=useMemo(()=>periods(use),[use]);const P=ps.find(p=>p.id===pid)||ps[0];
   const ilpShare=s.useIlp??0,woodM3=s.useWood??0,baseMan=s.useBase??null;
@@ -728,12 +739,13 @@ function Usage({s,set}){
         <div class="big"><div class="v">${f(v,0)} €</div><div class="u">${f(v/R2.sum.q*100)} ${SK}</div></div></div>`)}
         <div class="res"><div class="pos">★</div><div><div class="name">${tr('Halvin joka tunti','Cheapest every hour')}</div><div class="tag">${tr('vaihtaen tunneittain halvimpaan','switching to the cheapest each hour')}</div></div><div></div>
           <div class="big"><div class="v">${f(R2.sum.best,0)} €</div><div class="u">${tr('säästö','saves')} ${f(best[1]-R2.sum.best,0)} € ${tr('vs. paras yksittäinen','vs. best single source')}</div></div></div></div>
-      <div class="fig" style=${{height:'clamp(300px,44vw,420px)'}}><${R.ResponsiveContainer} width="100%" height="100%">
+      <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:(innerWidth<600?104:80)+Math.ceil(src.length/2)*22}}></div>
+    <div class="fig" style=${{height:'clamp(300px,44vw,420px)'}}><${R.ResponsiveContainer} width="100%" height="100%">
         <${R.BarChart} data=${R2.months} margin=${{top:10,right:8,bottom:0,left:4}}>
           <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
           <${R.XAxis} dataKey="m" tickFormatter=${monL} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
           <${R.YAxis} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${48} label=${{value:tr('€ / kk','€ / month'),angle:-90,position:'insideLeft',offset:10,fill:'#8b93a1',fontSize:13}}/>
-          <${R.Tooltip} isAnimationActive=${false} wrapperStyle=${{pointerEvents:'none',zIndex:5}} cursor=${{fill:'rgba(255,255,255,.06)'}} content=${html`<${UTip} names=${names}/>`}/>
+          <${R.Tooltip} isAnimationActive=${false} wrapperStyle=${{pointerEvents:'none',zIndex:5}} cursor=${{fill:'rgba(255,255,255,.06)'}} content=${html`<${Ext} el=${tb} C=${UTip} names=${names}/>`}/>
           ${src.map(x=>html`<${R.Bar} key=${x.id} dataKey=${x.id} fill=${colorOf(s,x.id)} isAnimationActive=${false} radius=${[3,3,0,0]}/>`)}
         </${R.BarChart}></${R.ResponsiveContainer}></div>
       <div class="legend">${src.map(x=>html`<span key=${x.id}><i style=${{background:colorOf(s,x.id)}}></i>${x.name}</span>`)}</div>`}
