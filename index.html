@@ -6,7 +6,7 @@
 <title>Heating Comparison</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0c10">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,6 +25,21 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 60px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.logo{width:clamp(44px,6vw,58px);height:clamp(44px,6vw,58px);flex:0 0 auto;border-radius:14px;background:#0b0c10;border:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:12px}
+.hbtns{display:flex;gap:8px;align-items:center;align-self:flex-start}
+.qbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 18px Inter,sans-serif;cursor:pointer}
+.qbtn[aria-current=true]{color:var(--or);border-color:var(--or)}
+.tour{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.tour-c{pointer-events:auto;width:min(560px,100%);background:#111318;border:1px solid var(--or);border-radius:16px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.7)}
+.tour-c h2{margin:2px 0 0;font-size:22px}.tour-c p{margin:10px 0 14px;line-height:1.5}
+.tour-top{display:flex;align-items:center;gap:12px}.tour-top .logo{width:52px;height:52px}
+.tour-b{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tour-hi{outline:3px solid var(--or)!important;outline-offset:2px;border-radius:12px;animation:tp 1.4s ease-in-out infinite}
+@keyframes tp{50%{outline-color:rgba(255,138,0,.35)}}
+@media(prefers-reduced-motion:reduce){.tour-hi{animation:none}}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.man p,.man li{line-height:1.55}.man ol,.man ul{padding-left:20px;margin:0}.man li{margin-bottom:6px}.man a{color:var(--or)}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 .brand{font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.01em}.brand b{color:var(--or)}
 .sub{color:var(--mut);font-size:17px;margin-top:4px}
 .tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:12px}
@@ -129,8 +144,8 @@ const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
 let LANG='fi',SK='snt/kWh',SN='snt';const tr=(fi,en)=>LANG==='en'?en:fi;const LOC=()=>LANG==='en'?'en-GB':'fi-FI';
-const VERSION='1.7.1',BUILD='28.11.2026';
-const CHANGES=[['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
+const VERSION='1.8.0',BUILD='28.11.2026';
+const CHANGES=[['1.8.0','28.11.2026','Oma logo ja kuvakkeet, käyttöohje (?-nappi) ja esittelykierros uusille käyttäjille','App logo and icons, user manual (? button) and a guided tour for new users'],['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko','Grid and retail electricity products, town and geolocation, heat pump and wood lists, wood briquette, Timeline page, bottom menu'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio','First version: heat price now, recommendation, hourly prices and break-even chart']];
 const KEY='lammitys-asetukset-v2';
@@ -542,7 +557,7 @@ function Sources({s,set}){
     <div class="addrow"><span class="h">${tr('Lisää','Add')}:</span>${Object.keys(KINDS).map(k=>html`<button key=${k} class="btn" onClick=${()=>add(k)}>+ ${kN(k)}</button>`)}</div>
   </section>`;
 }
-function Settings({s,set,reset}){
+function Settings({s,set,reset,go,startTour}){
   const setLang=k=>{LANG=k;set({lang:k,sources:(s.sources||[]).map(x=>({...x,name:nameIn(x.name,k)}))})};
   const[geoMsg,setGeo]=useState('');
   const pickCity=(name,lat,lon)=>{const c=CITIES.find(x=>x[0]===name);const p={city:name,lat:lat??(c&&c[1]),lon:lon??(c&&c[2])};
@@ -585,7 +600,7 @@ function Settings({s,set,reset}){
     <section class="panel"><div class="ptitle"><h2>${tr('Kieli ja tallennus','Language and saving')}</h2></div>
       <div class="srow"><div><label for="ilang">${tr('Kieli','Language')}</label></div><div class="tabs" role="group" id="ilang">${[['fi','Suomi'],['en','English']].map(([k,l])=>html`<button key=${k} aria-current=${(s.lang||'fi')===k} onClick=${()=>setLang(k)}>${l}</button>`)}</div></div>
       <p class="note">${tr('Asetukset tallentuvat tähän selaimeen automaattisesti.','Settings are saved in this browser automatically.')}</p>
-      <button class="btn" onClick=${reset}>${tr('Palauta oletusarvot','Restore defaults')}</button></section>
+      <div class="row" style=${{flexWrap:'wrap'}}><button class="btn" onClick=${startTour}>${tr('Näytä esittely','Show tour')}</button><button class="btn" onClick=${()=>{go('ohje');scrollTo(0,0)}}>${tr('Käyttöohje','User manual')}</button><button class="btn" onClick=${reset}>${tr('Palauta oletusarvot','Restore defaults')}</button></div></section>
     <section class="panel" style=${{gridColumn:'1/-1'}}><div class="ptitle"><h2>${tr('Versiotiedot','Version info')}</h2><span class="tag">${tr('Versio','Version')} ${VERSION} · ${BUILD}</span></div>
       <table class="cop"><thead><tr><th>${tr('Versio','Version')}</th><th style=${{textAlign:'left'}}>${tr('Päivä','Date')}</th><th style=${{textAlign:'left'}}>${tr('Muutokset','Changes')}</th></tr></thead><tbody>
         ${CHANGES.map(([v,d,c,ce])=>html`<tr key=${v}><td>${v}</td><td style=${{textAlign:'left',whiteSpace:'nowrap'}}>${d}</td><td style=${{textAlign:'left'}}>${tr(c,ce||c)}</td></tr>`)}</tbody></table>
@@ -730,12 +745,94 @@ function Usage({s,set}){
       <p class="note">${tr('Lämmön tarve = (kulutus − muu kulutus) muutettuna lämmöksi + puun lämpö. Jokaisen lämmitysmuodon hinta lasketaan joka tunnille sen tunnin pörssihinnalla, siirtohinnalla ja ulkolämpötilalla (pumppujen COP). Pumppujen tehorajaa ei huomioida. Pörssihinnat: Elering / sahkotin.fi, sis. ALV. Lämpötilat: Open-Meteo.','Heat demand = (consumption − other use) converted to heat + heat from wood. Each heat source is priced for every hour with that hour\'s spot price, transfer price and outdoor temperature (heat pump COP). Heat pump capacity limits are ignored. Spot prices: Elering / sahkotin.fi, incl. VAT. Temperatures: Open-Meteo.')}</p></section>`;
 }
 
+const LOGO=html`<svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs>
+<path d="M140 258 L256 150 L372 258 V372 Q372 384 360 384 H152 Q140 384 140 372 Z" fill="#1b1e25" stroke="#2c313b" stroke-width="6"/>
+<path d="M118 262 L256 134 L394 262" fill="none" stroke="#ff8a00" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M256 196 C300 240 326 272 322 310 C318 350 290 372 256 372 C222 372 194 350 190 310 C187 280 206 258 226 236 C228 262 240 276 254 280 C262 252 264 226 256 196 Z" fill="url(#lg)"/>
+<path d="M256 292 C276 312 286 326 284 342 C282 358 270 368 256 368 C242 368 230 358 228 342 C226 326 238 312 256 292 Z" fill="#ffe0a3"/>
+<circle cx="350" cy="350" r="44" fill="#3ddc84" stroke="#0b0c10" stroke-width="10"/><path d="M330 352 L345 367 L372 336" fill="none" stroke="#0b0c10" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const TOUR=()=>[
+ {p:'vertailu',nav:null,h:tr('Tervetuloa!','Welcome!'),b:tr('Heating Comparison kertoo, millä talosi lämmönlähteellä lämpö on halvinta juuri nyt ja tulevina tunteina. Pörssisähkön hinta ja sääennuste haetaan automaattisesti. Käydään sivut läpi alle minuutissa.','Heating Comparison tells you which of your heat sources gives the cheapest heat right now and in the coming hours. Spot prices and the weather forecast are fetched automatically. Let’s go through the pages in under a minute.')},
+ {p:'vertailu',nav:'vertailu',h:tr('Vertailu','Compare'),b:tr('Vihreä kortti ylhäällä on suositus: lämmitä tällä nyt. Sen alla näet tämänhetkisen spot-hinnan, ulkolämpötilan ja siirtohinnan, kaikki lämmönlähteesi hintajärjestyksessä (snt per kWh lämpöä), lämmityssuunnitelman seuraaville tunneille ja kaavion siitä, millä spot-hinnalla lämpöpumppu voittaa puun.','The green card at the top is the recommendation: heat with this now. Below it you see the current spot price, outdoor temperature and transfer price, all your heat sources ranked by price (cents per kWh of heat), a heating plan for the coming hours and a chart of the spot price at which the heat pump beats wood.')},
+ {p:'aikajana',nav:'aikajana',h:tr('Aikajana','Timeline'),b:tr('Aikajana näyttää jokaisen lämmönlähteen hinnan tunti tunnilta eilisestä huomiseen. Vihreä vyö kulkee halvimman mukana, ja alin värinauha kertoo halvimman lähteen kunakin tuntina. Kosketa kaaviota nähdäksesi tunnin tiedot.','The timeline shows each heat source’s price hour by hour from yesterday to tomorrow. The green band follows the cheapest, and the bottom colour strip shows the cheapest source each hour. Touch the chart to see an hour’s details.')},
+ {p:'kulutus',nav:'kulutus',h:tr('Kulutus','Usage'),b:tr('Tuo talosi tuntikulutus Fingridin Datahubista CSV-tiedostona. Sovellus laskee, mitä lämmitys olisi maksanut eri lämmönlähteillä ja paljonko olisit säästänyt vaihtamalla aina halvimpaan. Tiedosto luetaan vain tässä selaimessa.','Import your home’s hourly consumption from Fingrid Datahub as a CSV file. The app works out what heating would have cost with each heat source and how much you would have saved by always switching to the cheapest. The file is read only in this browser.')},
+ {p:'asetukset',nav:'asetukset',h:tr('Asetukset','Settings'),b:tr('Aloita täältä: valitse paikkakunta (tai Paikanna), siirtotuote ja sähkösopimus. Lisää sitten Lämmönlähteet-kohtaan oman talosi lämpöpumput, tulisijat ja muut lämmitysmuodot ja poista ne, joita sinulla ei ole. Kielen voi vaihtaa alhaalla.','Start here: choose your town (or Locate), transfer product and electricity contract. Then add your own heat pumps, stoves and other heating under Heat sources and remove the ones you don’t have. You can change the language further down.')},
+ {p:'vertailu',nav:'ohje',h:tr('Valmista!','All set!'),b:tr('Käyttöohje löytyy yläreunan ?-napista, ja tämän esittelyn voi katsoa uudelleen Asetuksista.','The user manual is behind the ? button at the top, and you can replay this tour from Settings.')}];
+function Tour({step,setStep,go,done}){
+  const L=TOUR();const st=L[step]||L[0];const last=step===L.length-1;
+  useEffect(()=>{go(st.p);scrollTo(0,0);document.querySelectorAll('[data-tour]').forEach(e=>e.classList.toggle('tour-hi',e.dataset.tour===st.nav));return()=>document.querySelectorAll('.tour-hi').forEach(e=>e.classList.remove('tour-hi'))},[step]);
+  return html`<div class="tour" role="dialog" aria-modal="false" aria-labelledby="tour-h">
+    <div class="tour-c">
+      <div class="tour-top">${step===0?LOGO:''}<div><div class="tag">${step+1} / ${L.length}</div><h2 id="tour-h">${st.h}</h2></div></div>
+      <p>${st.b}</p>
+      <div class="tour-b">
+        ${!last?html`<button class="btn" onClick=${done}>${tr('Ohita','Skip')}</button>`:html`<span></span>`}
+        <div class="row">${step>0&&html`<button class="btn" onClick=${()=>setStep(step-1)}>${tr('Edellinen','Back')}</button>`}
+        <button class="btn pri" onClick=${()=>last?done():setStep(step+1)}>${last?tr('Aloita','Get started'):tr('Seuraava','Next')}</button></div></div>
+    </div></div>`;
+}
+function Help({go,startTour}){
+  const S=(h,fi,en)=>html`<section class="panel man"><div class="ptitle"><h2>${h}</h2></div>${LANG==='en'?en:fi}</section>`;
+  return html`<div class="mgrid">
+  <section class="panel man" style=${{gridColumn:'1/-1'}}><div class="ptitle"><h2>${tr('Käyttöohje','User manual')}</h2><button class="btn pri" onClick=${startTour}>${tr('Näytä esittely','Show tour')}</button></div>
+    <p>${tr('Heating Comparison vertailee talosi lämmönlähteitä ja kertoo, millä lämpö on halvinta nyt ja seuraavina tunteina. Hinnat ovat senttejä per kilowattitunti lämpöä (snt/kWh), joten ne ovat suoraan vertailukelpoisia: pumpun sähkö jaetaan COP-kertoimella ja puun hinta hyötysuhteella.','Heating Comparison compares your home’s heat sources and tells you which gives the cheapest heat now and in the coming hours. Prices are cents per kilowatt-hour of heat (c/kWh), so they compare directly: heat pump electricity is divided by its COP and fuel prices by the stove efficiency.')}</p></section>
+  ${S(tr('1. Aloitus','1. Getting started'),html`<ol>
+    <li>Avaa <a href="#asetukset" onClick=${e=>{e.preventDefault();go('asetukset')}}>Asetukset</a> ja valitse paikkakunta tai paina <b>Paikanna</b>. Sää ja paikallinen siirtoyhtiö valitaan sen mukaan.</li>
+    <li>Tarkista <b>Siirtotuote</b>: kirjoita kenttään yhtiön tai tuotteen nimi, niin lista rajautuu. Jos tuotettasi ei ole, valitse Oma / muokattu ja syötä hinnat.</li>
+    <li>Valitse <b>Sähkösopimus</b> (pörssisähkö tai kiinteä hinta) ja tarkista marginaali.</li>
+    <li>Lisää <b>Lämmönlähteet</b>: talosi lämpöpumput, tulisijat ja muut lämmitysmuodot. Poista ne, joita sinulla ei ole.</li></ol>`,
+   html`<ol>
+    <li>Open <a href="#asetukset" onClick=${e=>{e.preventDefault();go('asetukset')}}>Settings</a> and choose your town or press <b>Locate</b>. Weather and the local grid company follow from it.</li>
+    <li>Check the <b>Transfer product</b>: type a company or product name and the list narrows. If yours is missing, choose Custom and enter the prices.</li>
+    <li>Choose your <b>Electricity contract</b> (spot or fixed price) and check the margin.</li>
+    <li>Add your <b>Heat sources</b>: your heat pumps, stoves and other heating. Remove the ones you don’t have.</li></ol>`)}
+  ${S(tr('2. Lämmönlähteet','2. Heat sources'),html`<ul>
+    <li><b>Ilmalämpöpumppu</b>: valitse malli kirjoittamalla, COP-taulukko täyttyy. Arvoja voi muokata, ja COP lasketaan ulkolämpötilan mukaan.</li>
+    <li><b>Maalämpö / vesi-ilmalämpöpumppu</b>: yksi keskimääräinen COP.</li>
+    <li><b>Suora sähkölämmitys</b>: lattialämmitys ja patterit, hyötysuhde 100 %.</li>
+    <li><b>Tulisija</b>: leivinuuni, takka, kamiina jne. Puun hinta ja energia asetetaan Polttopuu-kohdassa, hyötysuhde tulisijakohtaisesti.</li>
+    <li><b>Muu polttoaine</b>: briketti, pelletti, öljy tai oma polttoaine hinnalla, energiasisällöllä ja hyötysuhteella.</li></ul>
+    <p>Poista-napin jälkeen voit perua Kumoa-napista. "Mukana vertailussa" -valinnalla lähteen voi jättää pois poistamatta sitä.</p>`,
+   html`<ul>
+    <li><b>Air-to-air heat pump</b>: type to choose the model and the COP table fills in. Values can be edited, and COP follows the outdoor temperature.</li>
+    <li><b>Ground source / air-to-water</b>: one average COP.</li>
+    <li><b>Direct electric heating</b>: floor heating and radiators, 100 % efficiency.</li>
+    <li><b>Stove</b>: masonry oven, fireplace, wood stove etc. Wood price and energy are set under Firewood, efficiency per stove.</li>
+    <li><b>Other fuel</b>: briquettes, pellets, oil or your own fuel with price, energy content and efficiency.</li></ul>
+    <p>After Remove you can press Undo. "Included in comparison" leaves a source out without deleting it.</p>`)}
+  ${S(tr('3. Vertailu','3. Compare'),html`<ul>
+    <li><b>Suositus</b> (vihreä kortti): halvin lämmönlähde nyt ja milloin se vaihtuu.</li>
+    <li><b>Tilanne nyt</b>: spot-hinta, ulkolämpötila ja siirtohinta. <b>Hae tiedot</b> päivittää. <b>Simuloi tilannetta</b> antaa kokeilla omilla arvoilla.</li>
+    <li><b>Lämmityssuunnitelma</b>: halvin lähde jaksoittain seuraavat 24 tuntia.</li>
+    <li><b>Kannattavuuskaavio</b>: viiva näyttää, millä spot-hinnalla lämpöpumppu on halvempi kuin halvin polttoaine kussakin lämpötilassa. Punainen piste on nykytilanne: viivan alapuolella pumppu kannattaa.</li></ul>`,
+   html`<ul>
+    <li><b>Recommendation</b> (green card): the cheapest heat source now and when it changes.</li>
+    <li><b>Right now</b>: spot price, outdoor temperature and transfer price. <b>Refresh</b> updates them. <b>Simulate</b> lets you try your own values.</li>
+    <li><b>Heating plan</b>: the cheapest source in blocks for the next 24 hours.</li>
+    <li><b>Break-even chart</b>: the line shows the spot price below which the heat pump beats the cheapest fuel at each temperature. The red dot is now: below the line, the pump pays off.</li></ul>`)}
+  ${S(tr('4. Aikajana ja Kulutus','4. Timeline and Usage'),html`<p><b>Aikajana</b> näyttää kaikkien lähteiden hinnan tunneittain. Napauta lähteen nimeä piilottaaksesi sen, ja valitse 12 h, 24 h tai Kaikki.</p>
+    <p><b>Kulutus</b>: kirjaudu Fingridin Datahubiin Suomi.fi-tunnistuksella, lataa käyttöpaikan energiaraportti CSV:nä ja tuo se sovellukseen. Sovellus arvioi, mitä lämmitys olisi maksanut eri lähteillä ja paljonko olisit säästänyt vaihtamalla aina halvimpaan. Tiedosto ei lähde selaimesta minnekään.</p>`,
+   html`<p><b>Timeline</b> shows every source’s price by hour. Tap a source name to hide it, and choose 12 h, 24 h or All.</p>
+    <p><b>Usage</b>: sign in to Fingrid Datahub with Suomi.fi identification, download the metering point’s energy report as CSV and import it. The app estimates what heating would have cost with each source and how much you would have saved by always switching to the cheapest. The file never leaves your browser.</p>`)}
+  ${S(tr('5. Vinkit','5. Tips'),html`<ul>
+    <li>Asenna sovellus kotinäytölle selaimen valikosta (Lisää aloitusnäytölle). Se toimii myös ilman verkkoa viimeisillä tiedoilla.</li>
+    <li>Asetukset tallentuvat vain tähän selaimeen.</li>
+    <li>Pumppujen COP-arvot, joissa lukee "arvio", ovat suuntaa-antavia: tarkista oman mallisi tiedot valmistajalta.</li>
+    <li>Saunan kiuasta ei kannata lisätä, koska se lämmittää vain saunaa.</li></ul>`,
+   html`<ul>
+    <li>Install the app on your home screen from the browser menu (Add to home screen). It also works offline with the latest data.</li>
+    <li>Settings are saved only in this browser.</li>
+    <li>Heat pump COP values marked "estimate" are indicative: check your model’s data from the manufacturer.</li>
+    <li>Don’t add the sauna stove, since it only heats the sauna.</li></ul>`)}
+  </div>`;
+}
+
 class Guard extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return{e}}
   render(){return this.state.e?html`<section class="panel"><h2>${tr('Tämä näkymä kaatui','This view crashed')}</h2><p class="note warn">${String(this.state.e.message||this.state.e)}</p><button class="btn" onClick=${()=>this.setState({e:null})}>${tr('Yritä uudelleen','Try again')}</button></section>`:this.props.children}}
 function App(){
   const[s,setS]=useState(load);LANG=s.lang||'fi';SK=tr('snt/kWh','c/kWh');SN=tr('snt','c');useEffect(()=>{document.documentElement.lang=LANG},[LANG]);
   const set=useCallback(p=>setS(o=>{const n={...o,...p};store(n);return n}),[]);
-  const pg=()=>['#asetukset','#aikajana','#kulutus'].includes(location.hash)?location.hash.slice(1):'vertailu';const[page,setPage]=useState(pg);
+  const pg=()=>['#asetukset','#aikajana','#kulutus','#ohje'].includes(location.hash)?location.hash.slice(1):'vertailu';const[page,setPage]=useState(pg);
   const[live,setLive]=useState({spot:null,temp:null,series:[],temps:{},msg:''});const[loading,setLoading]=useState(false);
   const[,setTick]=useState(0);const[sim,setSim]=useState(false);const[pi,setPi]=useState(null);const[clock,setClock]=useState(hkiHour());const[simNight,setSimNight]=useState(()=>isLow(load(),Date.now()));const sRef=React.useRef(s);sRef.current=s;
   const refresh=useCallback(async()=>{setLoading(true);setClock(hkiHour());
@@ -762,14 +859,17 @@ function App(){
   const hours=useMemo(()=>live.series.map(x=>{const tp=live.temps[x.t]??live.temp??s.simTemp;const night=isLow(s,x.t);const c=costs(s,x.spot,tp,night);
     return{t:x.t,spot:x.spot,temp:live.temps[x.t]??null,night,best:c.best,cost:c.o[c.best],lim:c.lim}}),[live,s]);
   const go=p=>{setPage(p);try{location.hash=p}catch(e){}};
+  const[tour,setTour]=useState(()=>load().tourDone?null:0);const startTour=()=>setTour(0);const endTour=()=>{setTour(null);set({tourDone:true});go('vertailu');scrollTo(0,0)};
   return html`<div class="wrap">
-    <header><div><div class="brand">HEATING<b>COMPARISON</b></div><div class="sub">${tr('Mikä talosi lämmönlähteistä on halvin nyt','Which of your heat sources is cheapest now')} · ${s.city||tr('oma sijainti','own location')}</div></div><span class="tag vtag" title=${tr('Versiohistoria Asetuksissa','Version history in Settings')} onClick=${()=>go('asetukset')}>v${VERSION}</span>
+    <header><div class="brandrow">${LOGO}<div><div class="brand">HEATING<b>COMPARISON</b></div><div class="sub">${tr('Mikä talosi lämmönlähteistä on halvin nyt','Which of your heat sources is cheapest now')} · ${s.city||tr('oma sijainti','own location')}</div></div></div><div class="hbtns"><button class="qbtn" data-tour="ohje" aria-current=${page==='ohje'} aria-label=${tr('Käyttöohje','User manual')} title=${tr('Käyttöohje','User manual')} onClick=${()=>{go('ohje');scrollTo(0,0)}}>?</button><span class="tag vtag" title=${tr('Versiohistoria Asetuksissa','Version history in Settings')} onClick=${()=>go('asetukset')}>v${VERSION}</span></div>
       </header>
     <${Guard} key=${page}>${page==='vertailu'?html`<${Compare} hours=${hours} pi=${pi} setPi=${setPi} s=${s} set=${set} live=${live} loading=${loading} refresh=${refresh} clock=${clock} sim=${sim} setSim=${setSim} simNight=${simNight} setSimNight=${setSimNight} go=${go}/>`
       :page==='aikajana'?html`<${Timeline} hours=${hours} s=${s} go=${go}/>`
       :page==='kulutus'?html`<${Usage} s=${s} set=${set}/>`
-      :html`<${Settings} s=${s} set=${set} reset=${()=>{setS(DEF);store(DEF)}}/>`}</${Guard}>
-    <nav class="bnav" aria-label=${tr('Sivut','Pages')}>${[['vertailu',tr('Vertailu','Compare'),'M4 20h16M6 16V9m6 7V4m6 12v-5'],['aikajana',tr('Aikajana','Timeline'),'M3 17l5-6 4 3 6-8 3 3M3 21h18'],['kulutus',tr('Kulutus','Usage'),'M13 2L4 14h7l-1 8 9-12h-7z'],['asetukset',tr('Asetukset','Settings'),'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4']].map(([k,l,d])=>html`<button key=${k} aria-current=${page===k} onClick=${()=>{go(k);scrollTo(0,0)}}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${d}/></svg>${l}</button>`)}</nav>
+      :page==='ohje'?html`<${Help} go=${go} startTour=${startTour}/>`
+      :html`<${Settings} s=${s} set=${set} go=${go} startTour=${startTour} reset=${()=>{setS({...DEF,tourDone:true});store({...DEF,tourDone:true})}}/>`}</${Guard}>
+    <nav class="bnav" aria-label=${tr('Sivut','Pages')}>${[['vertailu',tr('Vertailu','Compare'),'M4 20h16M6 16V9m6 7V4m6 12v-5'],['aikajana',tr('Aikajana','Timeline'),'M3 17l5-6 4 3 6-8 3 3M3 21h18'],['kulutus',tr('Kulutus','Usage'),'M13 2L4 14h7l-1 8 9-12h-7z'],['asetukset',tr('Asetukset','Settings'),'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4']].map(([k,l,d])=>html`<button key=${k} data-tour=${k} aria-current=${page===k} onClick=${()=>{go(k);scrollTo(0,0)}}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d=${d}/></svg>${l}</button>`)}</nav>
+    ${tour!=null&&html`<${Tour} step=${tour} setStep=${setTour} go=${go} done=${endTour}/>`}
   </div>`;
 }
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
