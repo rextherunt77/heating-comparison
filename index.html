@@ -148,8 +148,8 @@ const {useState,useEffect,useMemo,useCallback}=React;
 const html=htm.bind(React.createElement);
 const R=Recharts;
 let LANG='fi',SK='snt/kWh',SN='snt';const tr=(fi,en)=>LANG==='en'?en:fi;const LOC=()=>LANG==='en'?'en-GB':'fi-FI';
-const VERSION='1.8.2',BUILD='28.11.2026';
-const CHANGES=[['1.8.2','28.11.2026','Puupelletti oletuslämmönlähteeksi (A1: 4,75 kWh/kg, 400 €/t, hyötysuhde 85 %)','Wood pellets added as a default heat source (A1: 4.75 kWh/kg, €400/t, 85 % efficiency)'],['1.8.1','28.11.2026','Kaavioiden tiedot näytetään kaavion yläpuolella eivätkä peitä viivoja','Chart details are shown above the chart instead of covering the lines'],['1.8.0','28.11.2026','Oma logo ja kuvakkeet, käyttöohje (?-nappi) ja esittelykierros uusille käyttäjille','App logo and icons, user manual (? button) and a guided tour for new users'],['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
+const VERSION='1.9.0',BUILD='1.12.2026';
+const CHANGES=[['1.9.0','1.12.2026','Hintavalinta: tunnin keskihinta tai varttihinta (15 min). Nyt-kortti, suunnitelma, kaaviot, aikajana ja kulutuslaskenta seuraavat valintaa','Price choice: hourly average or 15-minute price. The now card, plan, charts, timeline and usage calculation follow the choice'],['1.8.2','28.11.2026','Puupelletti oletuslämmönlähteeksi (A1: 4,75 kWh/kg, 400 €/t, hyötysuhde 85 %)','Wood pellets added as a default heat source (A1: 4.75 kWh/kg, €400/t, 85 % efficiency)'],['1.8.1','28.11.2026','Kaavioiden tiedot näytetään kaavion yläpuolella eivätkä peitä viivoja','Chart details are shown above the chart instead of covering the lines'],['1.8.0','28.11.2026','Oma logo ja kuvakkeet, käyttöohje (?-nappi) ja esittelykierros uusille käyttäjille','App logo and icons, user manual (? button) and a guided tour for new users'],['1.7.1','28.11.2026','LightningChart-testikaavio poistettu','LightningChart test chart removed'],['1.7.0','28.11.2026','Kulutus-sivulle LightningChart JS -testikaavio vertailuun (vaatii oman lisenssiavaimen)','LightningChart JS test chart on the Usage page for comparison (needs your own license key)'],['1.6.1','28.11.2026','Kulutus-sivu nopeutui (säätimet ja jakson vaihto jopa 50× nopeampia); aurinkosähkön tuotantotiedosto tunnistetaan eikä sitä tuoda kulutuksena','Usage page is much faster (sliders and period switch up to 50× faster); a solar production file is detected and not imported as consumption'],['1.6.0','28.11.2026','Kulutus-sivu: tuo talon sähkönkulutus Fingrid Datahubin CSV-tiedostona ja näe, paljonko lämmitys olisi maksanut euroina kullakin lämmönlähteellä','Usage page: import your house electricity use as a Fingrid Datahub CSV file and see what heating would have cost in euros with each heat source'],['1.5.1','28.11.2026','Korjattu: alavalikko jäi puhelimen navigointipalkin alle, siirtohinnan teksti meni yli reunan','Fixed: bottom menu hidden behind the phone navigation bar, transfer price text overflowing'],['1.5.0','28.11.2026','Englannin kieli (valinta Asetuksissa)','English language (choose in Settings)'],['1.4.0','28.11.2026','Omat lämmönlähteet: lisää, poista ja kytke pois lämpöpumppuja, tulisijoja, polttoaineita, suoraa sähköä ja maalämpöä; versio yläreunassa','Your own heat sources: add, remove and switch off heat pumps, stoves, fuels, direct electric and ground source heating; version shown at the top'],['1.3.0','28.11.2026','Lämpöpumpun haku kirjoittamalla: lista rajautuu malliin','Type to search heat pumps: the list narrows to the model'],['1.2.2','28.11.2026','Kaavioiden tooltip pysyy paikallaan, ei valintakorostusta','Chart tooltips stay put, no selection highlight'],['1.2.1','28.11.2026','Korjattu: Aikajanan kaavio pimeni kosketuksesta','Fixed: Timeline chart went black on touch'],['1.2.0','28.11.2026','Asennettava sovellus (PWA, toimii myös offline), versiotiedot, Savon Voiman Aikasähkö kausisiirtona','Installable app (PWA, works offline), version info, Savon Voima Aikasähkö as seasonal transfer'],
  ['1.1.0','27.11.2026','Siirtoyhtiöiden ja myyntiyhtiöiden tuotteet, paikkakunta ja paikannus, pumppu- ja puulajilistat, puubriketti, Aikajana-sivu, alavalikko','Grid and retail electricity products, town and geolocation, heat pump and wood lists, wood briquette, Timeline page, bottom menu'],
  ['1.0.0','27.11.2026','Ensimmäinen versio: lämmön hinta nyt, suositus, tuntihinnat ja kannattavuuskaavio','First version: heat price now, recommendation, hourly prices and break-even chart']];
 const KEY='lammitys-asetukset-v2';
@@ -235,7 +235,21 @@ const hkiP=t=>{const k=Math.floor(t/HOUR);let o=HKC.get(k);if(!o){o={};for(const
 const hkiH=t=>+hkiP(t).hour;
 const hm=t=>new Date(t).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
 const dayL=t=>new Date(t).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'numeric',timeZone:'Europe/Helsinki'});
-const HOUR=3600e3;
+const HOUR=3600e3,QH=HOUR/4;
+// Hinnan resoluutio: tunti (keskiarvo varttihinnoista) tai vartti. Asetetaan App-komponentissa s.priceRes:n mukaan.
+let STEP=HOUR;const isQ=()=>STEP!==HOUR;
+const hourOf=t=>Math.floor(t/HOUR)*HOUR;
+const perL=()=>isQ()?tr('varteittain','by quarter-hour'):tr('tunneittain','by hour');
+const durL=n=>{const m=Math.round(n*STEP/60000);return m<60?m+' min':(m/60).toLocaleString(LOC(),{maximumFractionDigits:2})+' h'};
+// Hintapisteet {src,t,v} -> sarja valitulla resoluutiolla. Tunneittaiset lähdehinnat jaetaan varttitilassa neljälle vartille.
+function buildSeries(pts,step){const res={};
+  for(const src of ['h','s']){const ts=[...new Set(pts.filter(p=>p.src===src).map(p=>p.t))].sort((a,b)=>a-b);let r=HOUR;for(let i=1;i<ts.length;i++){const d=ts[i]-ts[i-1];if(d>0&&d<r)r=d}res[src]=r}
+  const agg=new Map(),add=(src,t,v)=>{const k=Math.floor(t/step)*step,key=src+k;const e=agg.get(key)||{src,t:k,sum:0,n:0};e.sum+=v;e.n++;agg.set(key,e)};
+  for(const p of pts){const r=res[p.src];if(step<r)for(let t=p.t;t<p.t+r;t+=step)add(p.src,t,p.v);else add(p.src,p.t,p.v)}
+  const by=new Map();for(const e of agg.values())if(e.src==='h'&&!by.has(e.t))by.set(e.t,e.sum/e.n);
+  for(const e of agg.values())if(e.src==='s')by.set(e.t,e.sum/e.n);
+  return[...by].map(([t,spot])=>({t,spot})).sort((x,y)=>x.t-y.t)}
+function ResTabs({s,set}){return html`<div class="tabs" role="group" aria-label=${tr('Hinnan tarkkuus','Price resolution')}>${[['h',tr('Tunti ka.','Hourly avg')],['q',tr('Vartti','15 min')]].map(([k,l])=>html`<button key=${k} aria-current=${(s.priceRes||'h')===k} onClick=${()=>set({priceRes:k})}>${l}</button>`)}</div>`}
 
 // Siirtohinnat sis. ALV 25,5 %, ilman sähköveroa. hi = päivä / talviarkipäivä, lo = yö / muu aika. fee = perusmaksu 3x25 A €/kk.
 const DSO={pks:'PKS Sähkönsiirto',savon:'Savon Voima Verkko',elenia:'Elenia',jse:'Järvi-Suomen Energia',kuopio:'Kuopion Energia',ksoy:'Kymenlaakson Sähköverkko',tampere:'Tampereen Sähköverkko',carunae:'Caruna Espoo',caruna:'Caruna',oulu:'Oulun Energia Sähköverkko',lahti:'Lahti Energia Sähköverkko',pori:'Pori Energia Sähköverkot',nivos:'Nivos',vsv:'VSV Sähköverkko',veteli:'Vetelin Energia'};
@@ -286,47 +300,47 @@ function costs(s,spot,temp,low){const act=activeSrc(s);const o={};act.forEach(x=
   return{o,best,lim}}
 function Ext({el,C,...p}){return el?ReactDOM.createPortal(html`<${C} ...${p}/>`,el):null}
 function HourTip({active,payload,s}){if(!active||!payload||!payload.length)return null;const p=payload[0].payload;const src=s.sources.find(x=>x.id===p.best);
-  return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b>${p.t<=Date.now()&&Date.now()<p.t+HOUR?tr(' (nyt)',' (now)'):''}<br/>
+  return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b>${p.t<=Date.now()&&Date.now()<p.t+STEP?tr(' (nyt)',' (now)'):''}<br/>
     Spot ${f(p.spot)} ${SK} · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/>
     <span style=${{color:colorOf(s,p.best)}}>${tr('Halvin','Cheapest')}: ${src?src.name:'–'}, ${f(p.cost)} ${SK}</span>
     ${p.lim!=null&&html`<br/>${tr('Lämpöpumppu voittaa polttoaineen, kun spot alle','Heat pump beats fuel when spot is below')} ${f(p.lim)}`}</div>`}
-function Hours({hours,s}){
+function Hours({hours,s,set}){
   const[tb,setTb]=useState(null);
-  if(!hours.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Pörssisähkö tunneittain','Spot price by hour')}</h2></div>
+  if(!hours.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Pörssisähkö ','Spot price ')+perL()}</h2></div>
     <p class="note" style=${{marginTop:0}}>${tr('Tuntihinnat (eilinen, tämä päivä ja huominen) näkyvät, kun hinnat saadaan haettua. claude.ai:n artifact-näkymä estää yhteydet ulkoisiin rajapintoihin, joten avaa sovellus GitHub Pagesista nähdäksesi ne.','Hourly prices (yesterday, today and tomorrow) appear once they are fetched. The claude.ai artifact view blocks connections to outside services, so open the app from GitHub Pages to see them.')}</p></section>`;
   const byId=Object.fromEntries(s.sources.map(x=>[x.id,x]));const nm=id=>byId[id]?byId[id].name:'–';
-  const now=Date.now();const nowT=(hours.find(h=>h.t<=now&&now<h.t+HOUR)||{}).t;
-  const next=hours.filter(h=>h.t+HOUR>now&&h.t<now+24*HOUR);const cnt={};next.forEach(h=>cnt[h.best]=(cnt[h.best]||0)+1);
+  const now=Date.now();const nowT=(hours.find(h=>h.t<=now&&now<h.t+STEP)||{}).t;
+  const next=hours.filter(h=>h.t+STEP>now&&h.t<now+24*HOUR);const cnt={};next.forEach(h=>cnt[h.best]=(cnt[h.best]||0)+1);
   const lo=next.reduce((a,b)=>b.spot<a.spot?b:a,next[0]||hours[0]),hi=next.reduce((a,b)=>b.spot>a.spot?b:a,next[0]||hours[0]);
-  const ticks=hours.filter(h=>hkiH(h.t)%6===0).map(h=>h.t);const narrow=innerWidth<520;
-  const blocks=[];for(const h of next){const b=blocks.at(-1);if(b&&b.best===h.best&&b.end===h.t){b.end=h.t+HOUR;b.hs.push(h)}else blocks.push({best:h.best,start:h.t,end:h.t+HOUR,hs:[h]})}
+  const ticks=hours.filter(h=>h.t%HOUR===0&&hkiH(h.t)%6===0).map(h=>h.t);const narrow=innerWidth<520;
+  const blocks=[];for(const h of next){const b=blocks.at(-1);if(b&&b.best===h.best&&b.end===h.t){b.end=h.t+STEP;b.hs.push(h)}else blocks.push({best:h.best,start:h.t,end:h.t+STEP,hs:[h]})}
   const used=[...new Set(hours.map(h=>h.best))];const hasLim=hours.some(h=>h.lim!=null);
   return html`<section class="panel"><div class="ptitle"><h2>${tr('Lämmityssuunnitelma seuraaville tunneille','Heating plan for the coming hours')}</h2></div>
     <div class="plan">${blocks.map(b=>{const sp=b.hs.map(h=>h.spot),c=b.hs.map(h=>h.cost);
       return html`<div class="blk" key=${b.start} style=${{'--c':colorOf(s,b.best)}}>
         <div class="tm">${b.start<=now?tr('Nyt','Now'):hm(b.start)}–${hm(b.end)}${hkiH(b.start)>hkiH(b.end-1)||b.start-now>18*HOUR?html` <span class="h">${dayL(b.end-1)}</span>`:''}</div>
-        <div><div class="nm" style=${{color:colorOf(s,b.best)}}>${nm(b.best)}</div><div class="h">${b.hs.length} h · spot ${f(Math.min(...sp))}–${f(Math.max(...sp))} ${SN}</div></div>
+        <div><div class="nm" style=${{color:colorOf(s,b.best)}}>${nm(b.best)}</div><div class="h">${durL(b.hs.length)} · spot ${f(Math.min(...sp))}–${f(Math.max(...sp))} ${SN}</div></div>
         <div class="pr">${f(c.reduce((x,y)=>x+y,0)/c.length)}<div class="h">${tr('snt/kWh lämpöä','c/kWh of heat')}</div></div></div>`})}</div>
   </section>
-  <section class="panel"><div class="ptitle"><h2>${tr('Pörssisähkö ja halvin lämmitys tunneittain','Spot price and cheapest heating by hour')}</h2></div>
-    <p style=${{margin:'0 0 10px'}}>${tr('Seuraavat','Next')} ${next.length} h: ${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${nm(k)} ${tr('halvin','cheapest')} ${v} h`).join(', ')}. ${tr('Halvin tunti','Cheapest hour')} ${dayL(lo.t)} ${tr('klo','at')} ${hm(lo.t)} (${f(lo.spot)} ${SN}), ${tr('kallein klo','most expensive at')} ${hm(hi.t)} (${f(hi.spot)} ${SN}).</p>
+  <section class="panel"><div class="ptitle"><h2>${tr('Pörssisähkö ja halvin lämmitys ','Spot price and cheapest heating ')+perL()}</h2>${set&&html`<${ResTabs} s=${s} set=${set}/>`}</div>
+    <p style=${{margin:'0 0 10px'}}>${tr('Seuraavat','Next')} ${durL(next.length)}: ${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${nm(k)} ${tr('halvin','cheapest')} ${durL(v)}`).join(', ')}. ${isQ()?tr('Halvin vartti','Cheapest quarter-hour'):tr('Halvin tunti','Cheapest hour')} ${dayL(lo.t)} ${tr('klo','at')} ${hm(lo.t)} (${f(lo.spot)} ${SN}), ${tr('kallein klo','most expensive at')} ${hm(hi.t)} (${f(hi.spot)} ${SN}).</p>
     <div class="legend">${used.map(k=>html`<span key=${k}><i style=${{background:colorOf(s,k),height:10}}></i>${nm(k)} ${tr('halvin','cheapest')}</span>`)}
       ${hasLim&&html`<span><i style=${{background:'repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 8px)'}}></i>${tr('Lämpöpumpun kannattavuusraja','Heat pump break-even')}</span>`}
       <span><i style=${{background:C.m}}></i>${tr('Nyt','Now')}</span></div>
     <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:innerWidth<600?156:116}}></div>
     <div class="fig"><${R.ResponsiveContainer} width="100%" height="100%">
-      <${R.ComposedChart} data=${hours} margin=${{top:18,right:12,bottom:4,left:4}} barCategoryGap=${1}>
+      <${R.ComposedChart} data=${hours} margin=${{top:18,right:12,bottom:4,left:4}} barCategoryGap=${isQ()?0:1}>
         <${R.CartesianGrid} stroke="#2c313b" strokeDasharray="3 4" vertical=${false}/>
         <${R.XAxis} dataKey="t" ticks=${ticks} interval=${0} tickFormatter=${t=>hkiH(t)===0?(narrow?dayL(t).split(' ')[1]:dayL(t)):hm(t).slice(0,2)} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b"/>
         <${R.YAxis} tick=${{fill:'#8b93a1',fontSize:13}} stroke="#2c313b" width=${44} allowDecimals=${false}
           label=${{value:SK,angle:-90,position:'insideLeft',offset:12,fill:'#8b93a1',fontSize:13}}/>
         <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${html`<${Ext} el=${tb} C=${HourTip} s=${s}/>`} cursor=${{fill:'rgba(255,255,255,.06)'}}/>
         <${R.ReferenceLine} y=${0} stroke="#4a505c"/>
-        <${R.Bar} dataKey="spot" isAnimationActive=${false}>${hours.map(h=>html`<${R.Cell} key=${h.t} fill=${colorOf(s,h.best)} fillOpacity=${h.t+HOUR<=now?0.4:1}/>`)}</${R.Bar}>
+        <${R.Bar} dataKey="spot" isAnimationActive=${false}>${hours.map(h=>html`<${R.Cell} key=${h.t} fill=${colorOf(s,h.best)} fillOpacity=${h.t+STEP<=now?0.4:1}/>`)}</${R.Bar}>
         ${hasLim&&html`<${R.Line} dataKey="lim" type="stepAfter" stroke="#fff" strokeWidth=${2} strokeDasharray="5 4" dot=${false} activeDot=${false} isAnimationActive=${false}/>`}
         ${nowT&&html`<${R.ReferenceLine} x=${nowT} stroke=${C.m} strokeWidth=${2} label=${{value:tr('Nyt','Now'),position:'top',fill:C.m,fontSize:13,fontWeight:700}}/>`}
       </${R.ComposedChart}></${R.ResponsiveContainer}></div>
-    <p class="note">${tr('Menneet tunnit himmennettyinä. Halvin lasketaan kunkin tunnin hinnalla, lämpötilaennusteella ja siirtohinnalla omista lämmönlähteistäsi. Hinnat: spot-hinta.fi, eilinen porssisahko.net (sis. ALV).','Past hours are dimmed. The cheapest is computed from each hour’s price, temperature forecast and transfer price across your own heat sources. Prices: spot-hinta.fi, yesterday porssisahko.net (incl. VAT).')}</p></section>`;
+    <p class="note">${isQ()?tr('Varttihinnat (15 min). Menneet vartit himmennettyinä. Halvin lasketaan kunkin vartin hinnalla, tunnin lämpötilaennusteella ja siirtohinnalla omista lämmönlähteistäsi. Hinnat: spot-hinta.fi, eilinen porssisahko.net (sis. ALV).','15-minute prices. Past quarter-hours are dimmed. The cheapest is computed from each quarter-hour’s price, the hour’s temperature forecast and transfer price across your own heat sources. Prices: spot-hinta.fi, yesterday porssisahko.net (incl. VAT).'):tr('Tunnin keskihinnat (varttihintojen keskiarvo). Menneet tunnit himmennettyinä. Halvin lasketaan kunkin tunnin hinnalla, lämpötilaennusteella ja siirtohinnalla omista lämmönlähteistäsi. Hinnat: spot-hinta.fi, eilinen porssisahko.net (sis. ALV).','Hourly average prices (mean of the 15-minute prices). Past hours are dimmed. The cheapest is computed from each hour’s price, temperature forecast and transfer price across your own heat sources. Prices: spot-hinta.fi, yesterday porssisahko.net (incl. VAT).')}</p></section>`;
 }
 
 
@@ -375,7 +389,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
   <section class=${'hero'+(sim?' alt':'')} aria-live="polite">
     <div><div class="k">${sim?tr('Simuloitu tilanne · lämmitä tällä','Simulated · heat with this'):tr('Suositus nyt · klo ','Recommended now · ')+hm(Date.now())+tr(' · lämmitä tällä',' · heat with this')}</div><h1>${best.n}</h1>
       <p>${second?tr(`${second.n} olisi ${f(second.v-best.v)} snt/kWh (${f((second.v-best.v)/second.v*100,0)} %) kalliimpi. `,`${second.n} would be ${f(second.v-best.v)} c/kWh (${f((second.v-best.v)/second.v*100,0)} %) more expensive. `):''}${
-        sim?'':change?tr(`Klo ${hm(change.t)}${hkiH(change.t)<hkiH(nowMs)||change.t-nowMs>20*HOUR?' ('+dayL(change.t)+')':''} alkaen halvin on ${(byId[change.best]||{name:'–'}).name}.`,`From ${hm(change.t)}${hkiH(change.t)<hkiH(nowMs)||change.t-nowMs>20*HOUR?' ('+dayL(change.t)+')':''} the cheapest is ${(byId[change.best]||{name:'–'}).name}.`):lastH?tr(`Pysyy halvimpana ainakin ${dayL(lastH.t)} klo ${hm(lastH.t+HOUR)} asti.`,`Stays cheapest at least until ${dayL(lastH.t)} ${hm(lastH.t+HOUR)}.`):''}</p></div>
+        sim?'':change?tr(`Klo ${hm(change.t)}${hkiH(change.t)<hkiH(nowMs)||change.t-nowMs>20*HOUR?' ('+dayL(change.t)+')':''} alkaen halvin on ${(byId[change.best]||{name:'–'}).name}.`,`From ${hm(change.t)}${hkiH(change.t)<hkiH(nowMs)||change.t-nowMs>20*HOUR?' ('+dayL(change.t)+')':''} the cheapest is ${(byId[change.best]||{name:'–'}).name}.`):lastH?tr(`Pysyy halvimpana ainakin ${dayL(lastH.t)} klo ${hm(lastH.t+STEP)} asti.`,`Stays cheapest at least until ${dayL(lastH.t)} ${hm(lastH.t+STEP)}.`):''}</p></div>
     <div class="big"><div class="v">${f(best.v)}</div><div class="u">${tr('snt/kWh lämpöä','c/kWh of heat')}</div></div>
   </section>
   <section class="panel">
@@ -384,7 +398,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
         <label class="tog"><input type="checkbox" checked=${sim} onChange=${e=>setSim(e.target.checked)}/>${tr('Simuloi tilannetta','Simulate')}</label>
         <button class="btn pri" onClick=${refresh} disabled=${loading}>${loading?tr('Haetaan…','Fetching…'):tr('Hae tiedot','Refresh')}</button></div></div>
     <div class="now">
-      <div class="stat"><div><div class="k">${tr('Spot-hinta (sis. ALV)','Spot price (incl. VAT)')}</div><span class=${'tag '+(spotSrc==='live'?'live':'')}>${spotSrc}</span></div><div class="v">${f(spot)} <small style=${{fontSize:15,color:'#8b93a1'}}>${SK}</small></div></div>
+      <div class="stat"><div><div class="k">${tr('Spot-hinta (sis. ALV)','Spot price (incl. VAT)')}</div><span class=${'tag '+(spotSrc==='live'?'live':'')}>${spotSrc==='live'?(isQ()?tr('vartti','15 min'):tr('tunnin ka.','hourly avg')):spotSrc}</span></div><div class="v">${f(spot)} <small style=${{fontSize:15,color:'#8b93a1'}}>${SK}</small></div></div>
       <div class="stat"><div><div class="k">${tr('Ulkona','Outdoors')}, ${s.city||tr('oma sijainti','own location')}</div><span class=${'tag '+(tempSrc==='live'?'live':'')}>${tempSrc}</span></div><div class="v">${f(temp,1)} °C</div></div>
       <div class="stat"><div><div class="k">${tr('Siirtohinta','Transfer price')}</div><span class=${'tag '+(sim?'':'live')}>${sim?tr('simuloitu','simulated'):tr('klo ','at ')+clock}</span></div><div class="v" style=${{fontSize:'clamp(20px,2.6vw,28px)'}}>${f(transfer)} <small class="band" style=${{color:'#8b93a1'}}>${bandL(s,nightNow)}</small></div></div>
     </div>
@@ -408,7 +422,7 @@ function Compare({hours,pi,setPi,s,set,live,loading,refresh,clock,sim,setSim,sim
     <button class="btn" style=${{justifySelf:'start'}} onClick=${()=>go('asetukset')}>${tr('Muokkaa lämmönlähteitä','Edit heat sources')}</button>
   </section>
 
-  <${Hours} hours=${hours} s=${s}/>
+  <${Hours} hours=${hours} s=${s} set=${set}/>
   ${P&&ref?html`<section class="panel">
     <div class="ptitle"><h2>${tr(`Milloin ${P.name} voittaa: ${ref.n}?`,`When does ${P.name} beat ${ref.n}?`)}</h2>
       ${pumps.length>1&&html`<div class="tabs" role="group" aria-label=${tr('Pumppu kaaviossa','Pump in chart')}>${pumps.map(p=>html`<button key=${p.id} aria-current=${P.id===p.id} onClick=${()=>setPi(p.id)}>${p.name}</button>`)}</div>`}</div>
@@ -443,7 +457,7 @@ function TLTip({active,payload,names,s}){if(!active||!payload||!payload.length)r
   const list=Object.keys(names).filter(k=>p[k]!=null).sort((a,b)=>p[a]-p[b]);
   return html`<div class="tt"><b>${dayL(p.t)} ${tr('klo','at')} ${hm(p.t)}</b> · Spot ${f(p.spot)} ${SN} · ${p.temp==null?'–':f(p.temp,1)} °C · ${bandL(s,p.night)}<br/><span class="h">${SK}</span>
     <div class="ttl">${list.map((k,i)=>html`<span key=${k} style=${{color:colorOf(s,k),fontWeight:i?400:800}}><b style=${{fontWeight:i?600:800}}>${i?'':'★ '}${f(p[k])}</b> ${names[k]}</span>`)}</div></div>`}
-function Timeline({hours,s,go}){
+function Timeline({hours,s,set,go}){
   const act=activeSrc(s);const names=Object.fromEntries(act.map(x=>[x.id,x.name]));
   const[hide,setHide]=useState({});const[range,setRange]=useState('all');const[tb,setTb]=useState(null);
   if(!act.length)return html`<section class="panel"><div class="ptitle"><h2>${tr('Halvin lämmitys ajan mukaan','Cheapest heating over time')}</h2></div>
@@ -454,15 +468,15 @@ function Timeline({hours,s,go}){
   const all=hours.map(h=>{const tp=h.temp??s.simTemp;const r={t:h.t,spot:h.spot,temp:h.temp,night:h.night};
     act.forEach(x=>r[x.id]=costOf(x,s,h.spot,tp,h.night));
     const k=act.map(x=>x.id).reduce((a,b)=>r[b]<r[a]?b:a);r.best=k;r.min=r[k];r.one=1;return r});
-  const data=range==='all'?all:all.filter(r=>r.t+HOUR>now&&r.t<now+(range==='12'?12:24)*HOUR);
-  const nowT=(all.find(h=>h.t<=now&&now<h.t+HOUR)||{}).t;const narrow=innerWidth<600;const step=narrow?(data.length>30?12:6):3;const ticks=data.filter(h=>hkiH(h.t)%step===0).map(h=>h.t);
+  const data=range==='all'?all:all.filter(r=>r.t+STEP>now&&r.t<now+(range==='12'?12:24)*HOUR);
+  const nowT=(all.find(h=>h.t<=now&&now<h.t+STEP)||{}).t;const narrow=innerWidth<600;const step=narrow?(data.length*STEP/HOUR>30?12:6):3;const ticks=data.filter(h=>h.t%HOUR===0&&hkiH(h.t)%step===0).map(h=>h.t);
   const fmt=t=>hkiH(t)===0?(narrow?dayL(t).split(' ')[1]:dayL(t)):hm(t).slice(0,2);const vis=act.map(x=>x.id).filter(k=>!hide[k]);
   const yMax=Math.ceil(Math.max(...data.flatMap(r=>vis.map(k=>r[k])),1)/5)*5;
-  const tot={};data.filter(r=>r.t+HOUR>now).forEach(r=>tot[r.best]=(tot[r.best]||0)+1);
+  const tot={};data.filter(r=>r.t+STEP>now).forEach(r=>tot[r.best]=(tot[r.best]||0)+1);
   return html`<section class="panel">
     <div class="ptitle"><h2>${tr('Halvin lämmitys ajan mukaan','Cheapest heating over time')}</h2>
-      <div class="tabs" role="group" aria-label=${tr('Aikaväli','Range')}>${[['12','12 h'],['24','24 h'],['all',tr('Kaikki','All')]].map(([k,l])=>html`<button key=${k} aria-current=${range===k} onClick=${()=>setRange(k)}>${l}</button>`)}</div></div>
-    <p style=${{margin:'0 0 10px'}}>${tr('Lämmön hinta snt/kWh jokaiselle lämmönlähteellesi tunneittain. Vihreä vyö kulkee aina halvimman mukana. Tulevat tunnit:','Heat price in c/kWh for each of your heat sources by hour. The green band follows the cheapest. Coming hours:')} ${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${names[k]} ${v} h`).join(', ')||'–'}.</p>
+      <div class="row" style=${{flexWrap:'wrap'}}><${ResTabs} s=${s} set=${set}/><div class="tabs" role="group" aria-label=${tr('Aikaväli','Range')}>${[['12','12 h'],['24','24 h'],['all',tr('Kaikki','All')]].map(([k,l])=>html`<button key=${k} aria-current=${range===k} onClick=${()=>setRange(k)}>${l}</button>`)}</div></div></div>
+    <p style=${{margin:'0 0 10px'}}>${tr('Lämmön hinta snt/kWh jokaiselle lämmönlähteellesi ','Heat price in c/kWh for each of your heat sources ')+perL()}${tr('. Vihreä vyö kulkee aina halvimman mukana. Tulevat tunnit:','. The green band follows the cheapest. Coming hours:')} ${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${names[k]} ${durL(v)}`).join(', ')||'–'}.</p>
     <div class="legend" style=${{gap:'6px'}}>${act.map(x=>x.id).map(k=>html`<button key=${k} class="btn" aria-pressed=${!hide[k]} style=${{opacity:hide[k]?.4:1,minHeight:40,display:'inline-flex',alignItems:'center',gap:8}} onClick=${()=>setHide(o=>({...o,[k]:!o[k]}))}><i style=${{background:colorOf(s,k),width:18,height:4,borderRadius:2,display:'inline-block'}}></i>${names[k]}</button>`)}</div>
     <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:(innerWidth<600?100:74)+Math.ceil(act.length/2)*22}}></div>
     <div class="fig" style=${{height:'clamp(320px,46vw,440px)'}}><${R.ResponsiveContainer} width="100%" height="100%">
@@ -479,9 +493,9 @@ function Timeline({hours,s,go}){
       <${R.BarChart} data=${data} syncId="tl" margin=${{top:0,right:12,bottom:0,left:48}} barCategoryGap=${0}>
         <${R.XAxis} dataKey="t" hide=${true}/><${R.YAxis} hide=${true} domain=${[0,1]}/>
         <${R.Tooltip} isAnimationActive=${false} position=${{y:4}} wrapperStyle=${{pointerEvents:"none",zIndex:5}} content=${()=>null} cursor=${{fill:'rgba(255,255,255,.15)'}}/>
-        <${R.Bar} dataKey="one" isAnimationActive=${false}>${data.map(r=>html`<${R.Cell} key=${r.t} fill=${colorOf(s,r.best)} fillOpacity=${r.t+HOUR<=now?0.45:1}/>`)}</${R.Bar}>
+        <${R.Bar} dataKey="one" isAnimationActive=${false}>${data.map(r=>html`<${R.Cell} key=${r.t} fill=${colorOf(s,r.best)} fillOpacity=${r.t+STEP<=now?0.45:1}/>`)}</${R.Bar}>
       </${R.BarChart}></${R.ResponsiveContainer}></div>
-    <p class="note">${tr('Alin nauha: halvin lämmönlähde kunakin tuntina. Napauta lämmönlähdettä piilottaaksesi tai näyttääksesi sen. Pumppujen hinta lasketaan kunkin tunnin lämpötilaennusteella. Lähteitä lisätään ja poistetaan Asetuksissa.','Bottom strip: the cheapest heat source each hour. Tap a source to hide or show it. Heat pump prices use each hour’s temperature forecast. Add and remove sources in Settings.')}</p>
+    <p class="note">${(x=>isQ()?x.replace('kunakin tuntina','kunakin varttina').replace('each hour','each quarter-hour'):x)(tr('Alin nauha: halvin lämmönlähde kunakin tuntina. Napauta lämmönlähdettä piilottaaksesi tai näyttääksesi sen. Pumppujen hinta lasketaan kunkin tunnin lämpötilaennusteella. Lähteitä lisätään ja poistetaan Asetuksissa.','Bottom strip: the cheapest heat source each hour. Tap a source to hide or show it. Heat pump prices use each hour’s temperature forecast. Add and remove sources in Settings.'))}</p>
   </section>`;
 }
 
@@ -600,6 +614,7 @@ function Settings({s,set,reset,go,startTour}){
         <select id="isel" style=${{width:'min(260px,48vw)'}} value=${s.seller||'oma'} onChange=${e=>{const x=SELLERS.find(y=>y.id===e.target.value);set(x?(x.type==='spot'?{seller:x.id,saleType:'spot',margin:x.m}:{seller:x.id,saleType:'fixed',fixedPrice:x.p}):{seller:'oma'})}}>
           <optgroup label=${tr('Pörssisähkö','Spot price')}>${SELLERS.filter(x=>x.type==='spot').map(x=>html`<option key=${x.id} value=${x.id}>${x.n} · ${f(x.m)} ${SN}</option>`)}</optgroup>
           <optgroup label=${tr('Kiinteä hinta','Fixed price')}>${SELLERS.filter(x=>x.type==='fixed').map(x=>html`<option key=${x.id} value=${x.id}>${x.n} · ${f(x.p)} ${SN}</option>`)}</optgroup><option value="oma">${tr('Oma / muokattu','Custom')}</option></select></div>
+      <div class="srow"><div><label for="ires">${tr('Pörssihinnan tarkkuus','Spot price resolution')}</label><div class="h">${tr('tunnin keskihinta tai varttihinta (15 min); kaaviot ja laskenta seuraavat valintaa','hourly average or 15-minute price; charts and calculations follow the choice')}</div></div><div id="ires"><${ResTabs} s=${s} set=${set}/></div></div>
       ${s.saleType==='fixed'?row('fixedPrice',tr('Kiinteä energiahinta','Fixed energy price'),tr('snt/kWh, sis. ALV','c/kWh, incl. VAT')):row('margin',tr('Myyjän marginaali','Retailer margin'),tr('snt/kWh, pörssihinnan päälle','c/kWh on top of spot'))}
       <p class="note">${tr('Siirtohinnat yhtiöiden hinnastoista (sis. ALV 25,5 %, ilman sähköveroa), myyntituotteet vertailusivuilta 27.11.2026 (marginaali kampanjajakson jälkeen). Tarkista oma sopimuksesi.','Transfer prices from the companies’ price lists (incl. 25.5 % VAT, excl. electricity tax), retail products from comparison sites on 27 Nov 2026 (margin after any campaign period). Check your own contract.')} ${s.saleType==='fixed'?tr('Kiinteällä hinnalla pörssihinta ei vaikuta laskelmaan; kannattavuuskäyrät olettavat pörssisähkön.','With a fixed price the spot price does not affect the result; the break-even curves assume a spot contract.'):''}</p></section>
     <section class="panel"><div class="ptitle"><h2>${tr('Polttopuu','Firewood')}</h2></div>
@@ -637,13 +652,16 @@ function parseDatahub(text){
     if(!isFinite(t)||!isFinite(q)||(u&&u!=='kwh'&&u!=='wh')||(rt&&rt!=='BN01')){skip++;continue}
     rows++;const m=meters[g]||(meters[g]=new Map());m.set(t,u==='wh'?q/1000:q)}
   const ids=Object.keys(meters);if(!ids.length)throw Error(tr('Tiedostossa ei ollut kulutusrivejä (kWh).','The file had no consumption rows (kWh).'));
-  const out={};for(const g of ids){const h=new Map();for(const[t,q]of meters[g]){const k=Math.floor(t/HOUR)*HOUR;h.set(k,(h.get(k)||0)+q)}out[g]=h}
-  return{meters:out,rows,skip}}
-const packUse=h=>{const ks=[...h.keys()].sort((a,b)=>a-b);const t0=ks[0],n=(ks.at(-1)-t0)/HOUR+1,kwh=Array(n).fill(null);
-  for(const k of ks)kwh[(k-t0)/HOUR]=Math.round(h.get(k)*1e4)/1e4;return{t0,kwh}};
+  return{meters,rows,skip}}
+// Mittauksen resoluutio: vartti, jos aikaleimoja on tasatuntien välissä
+const stepOf=m=>{for(const t of m.keys())if(t%HOUR)return QH;return HOUR};
+const toHours=m=>{const h=new Map();for(const[t,q]of m){const k=hourOf(t);h.set(k,(h.get(k)||0)+q)}return h};
+const toQuarters=m=>{const o=new Map();for(const[t,q]of m)for(let i=0;i<4;i++)o.set(t+i*QH,q/4);return o};
+const packUse=(h,st=HOUR)=>{const ks=[...h.keys()].sort((a,b)=>a-b);const t0=ks[0],n=Math.round((ks.at(-1)-t0)/st)+1,kwh=Array(n).fill(null);
+  for(const k of ks)kwh[Math.round((k-t0)/st)]=Math.round(h.get(k)*1e4)/1e4;return{t0,kwh,step:st}};
 // Aurinkosähkön tuotanto: lähes nolla öisin (klo ~21–05). Kulutuksessa on aina yökuormaa (jääkaappi, ilmanvaihto, lämmitys).
 const prodLike=h=>{let tot=0,night=0;for(const[t,q]of h){tot+=q;const H=new Date(t).getUTCHours();if(H>=19||H<3)night+=q}return tot>0&&night/tot<0.01};
-const unpackUse=u=>{const h=new Map();if(u)u.kwh.forEach((v,i)=>{if(v!=null)h.set(u.t0+i*HOUR,v)});return h};
+const unpackUse=u=>{const h=new Map();if(u)u.kwh.forEach((v,i)=>{if(v!=null)h.set(u.t0+i*(u.step||HOUR),v)});return h};
 const loadUse=()=>{try{return JSON.parse(localStorage.getItem(UKEY))}catch(e){return null}};
 const saveUse=u=>{try{u?localStorage.setItem(UKEY,JSON.stringify(u)):localStorage.removeItem(UKEY);return true}catch(e){return false}};
 // ALV sähkölle: 24 %, 10 % 12/2022–4/2023, 25,5 % 9/2024 alkaen. Negatiiviseen hintaan ei ALV:tä.
@@ -653,13 +671,16 @@ const monL=k=>{const[y,m]=k.split('-');return(LANG==='en'?['Jan','Feb','Mar','Ap
 const hist=(()=>{let c=null;const get=()=>{if(!c){try{c=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){c={}}}return c};
   return{get:k=>get()[k],put:(k,v)=>{get()[k]=v;try{localStorage.setItem(PKEY,JSON.stringify(c))}catch(e){}}}})();
 // Pörssihinnat kuukausittain (Elering, varalla sahkotin.fi), €/MWh alv 0 -> snt/kWh sis. ALV tunnin keskiarvona
-async function spotMonth(y,m){const k=`s${y}-${m}`;const hit=hist.get(k);if(hit)return hit;
+async function spotMonth(y,m,q){const k=`${q?'q':'s'}${y}-${m}`;const hit=hist.get(k);if(hit)return q?unpackQ(hit):hit;
   const a=new Date(Date.UTC(y,m-1,1)-3*HOUR).toISOString(),b=new Date(Date.UTC(y,m,1)+3*HOUR).toISOString();const agg={};
-  const add=(t,eur)=>{if(!isFinite(t)||typeof eur!=='number')return;const h=Math.floor(t/HOUR)*HOUR,e=agg[h]||(agg[h]=[0,0]);e[0]+=eur;e[1]++};
+  const st=q?QH:HOUR,add=(t,eur)=>{if(!isFinite(t)||typeof eur!=='number')return;const h=Math.floor(t/st)*st,e=agg[h]||(agg[h]=[0,0]);e[0]+=eur;e[1]++};
   try{const j=await getJSON(`https://dashboard.elering.ee/api/nps/price?start=${a}&end=${b}`);(j?.data?.fi||[]).forEach(p=>add(p.timestamp*1000,p.price))}catch(e){}
   if(!Object.keys(agg).length){try{const j=await getJSON(`https://sahkotin.fi/prices?start=${a}&end=${b}`);(j?.prices||[]).forEach(p=>add(Date.parse(p.date),p.value))}catch(e){}}
   const o={};for(const[h,[s,n]]of Object.entries(agg)){const e=s/n/10;o[h]=Math.round((e>0?e*vatAt(+h):e)*1000)/1000}
-  if(Object.keys(o).length&&Date.UTC(y,m,1)+2*24*HOUR<Date.now())hist.put(k,o);return o}
+  if(Object.keys(o).length&&Date.UTC(y,m,1)+2*24*HOUR<Date.now())hist.put(k,q?packQ(o):o);return o}
+// Varttihinnat tallennetaan pakattuna taulukkona (vie n. kolmanneksen tilasta)
+const packQ=o=>{const ks=Object.keys(o).map(Number).sort((a,b)=>a-b);if(!ks.length)return{t0:0,v:[]};const v=Array(Math.round((ks.at(-1)-ks[0])/QH)+1).fill(null);for(const t of ks)v[Math.round((t-ks[0])/QH)]=o[t];return{t0:ks[0],v}};
+const unpackQ=p=>{const o={};(p.v||[]).forEach((x,i)=>{if(x!=null)o[p.t0+i*QH]=x});return o};
 // Lämpötilat: Open-Meteo-arkisto (+ ennusterajapinnan 92 vrk viimeisille päiville)
 async function tempsFor(s,t0,t1){const o={},k=`t${s.lat},${s.lon}`,c=hist.get(k)||{};Object.assign(o,c);
   const day=t=>new Date(t).toISOString().slice(0,10);const have=t=>o[Math.floor(t/HOUR)*HOUR]!=null;
@@ -688,36 +709,40 @@ function UTip({active,payload,label,names}){if(!active||!payload||!payload.lengt
 function Usage({s,set}){
   const[tb,setTb]=useState(null);
   const[u,setU]=useState(loadUse);const[msg,setMsg]=useState('');const[pid,setPid]=useState('12');const[data,setData]=useState(null);const[busy,setBusy]=useState(false);
-  const use=useMemo(()=>unpackUse(u),[u]);const prod=useMemo(()=>prodLike(use),[use]);const ps=useMemo(()=>periods(use),[use]);const P=ps.find(p=>p.id===pid)||ps[0];
+  const useN=useMemo(()=>unpackUse(u),[u]);const nat=u?.step||HOUR;const use=useMemo(()=>nat===HOUR?useN:toHours(useN),[useN]);const prod=useMemo(()=>prodLike(use),[use]);const ps=useMemo(()=>periods(use),[use]);const P=ps.find(p=>p.id===pid)||ps[0];
   const ilpShare=s.useIlp??0,woodM3=s.useWood??0,baseMan=s.useBase??null;
   const onFile=async e=>{const fl=[...(e.target.files||[])];e.target.value='';if(!fl.length)return;
-    try{let merged=new Map(use),info=[],cur=u?.g;for(const fi of fl){const r=parseDatahub(await fi.text());const ids=Object.keys(r.meters);
+    try{let merged=new Map(useN),mst=u?nat:null,info=[],cur=u?.g;for(const fi of fl){const r=parseDatahub(await fi.text());const ids=Object.keys(r.meters);
         const cons=ids.filter(x=>!prodLike(r.meters[x]));if(!cons.length)throw Error(tr('Tiedosto näyttää aurinkosähkön tuotannolta, ei kulutukselta: sähköä kulkee vain päivisin ja kesällä, öisin ja talvella ei lainkaan. Lataa Oma Datahubista kulutuksen käyttöpaikan energiaraportti (ei tuotannon).','This file looks like solar production, not consumption: energy flows only in daytime and summer, never at night or in winter. Download the energy report of your consumption metering point from Oma Datahub (not the production one).'));
         const g=cur&&cons.includes(cur)?cur:cons.sort((x,y)=>r.meters[y].size-r.meters[x].size)[0];
-        if(cur&&g!==cur)merged=new Map();for(const[t,q]of r.meters[g])merged.set(t,q);cur=g;
+        if(cur&&g!==cur){merged=new Map();mst=null}let m=r.meters[g];const fs=stepOf(m);
+        if(mst==null)mst=fs;else if(fs<mst){merged=toQuarters(merged);mst=fs}else if(fs>mst)m=toQuarters(m);
+        for(const[t,q]of m)merged.set(t,q);cur=g;
         info.push(`${fi.name}: ${r.rows.toLocaleString(LOC())} ${tr('riviä','rows')}${ids.length>1?`, ${ids.length} ${tr('käyttöpaikkaa, käytetään','metering points, using')} ${g}`:''}${r.skip?`, ${tr('ohitettu','skipped')} ${r.skip}`:''}`)}
-      const p=packUse(merged);const nu={g:cur,...p,at:Date.now()};if(!saveUse(nu))info.push(tr('Tiedosto on liian suuri tallennettavaksi selaimeen, tiedot ovat käytössä vain tämän käynnin ajan.','Too large to store in the browser, the data is kept only for this visit.'));
+      const p=packUse(merged,mst);const nu={g:cur,...p,at:Date.now()};if(!saveUse(nu))info.push(tr('Tiedosto on liian suuri tallennettavaksi selaimeen, tiedot ovat käytössä vain tämän käynnin ajan.','Too large to store in the browser, the data is kept only for this visit.'));
       setU(nu);setData(null);setMsg(tr('Tuotu. ','Imported. ')+info.join(' · '))}catch(err){setMsg('!'+tr('Tuonti epäonnistui: ','Import failed: ')+(err.message||err))}};
   useEffect(()=>{if(!P)return;let dead=false;(async()=>{setBusy(true);
     const months=[];let t=P.a;while(t<P.b){const k=ym(t);if(!months.includes(k))months.push(k);t+=24*HOUR}const k2=ym(P.b-1);if(!months.includes(k2))months.push(k2);
-    const spot={};for(let i=0;i<months.length;i+=4){const r=await Promise.all(months.slice(i,i+4).map(k=>spotMonth(+k.slice(0,4),+k.slice(5))));r.forEach(o=>Object.assign(spot,o))}
-    const temps=await tempsFor(s,P.a,P.b);if(!dead){setData({spot,temps,key:P.id+P.a+P.b});setBusy(false)}})();return()=>{dead=true}},[P&&P.id,P&&P.a,P&&P.b,s.lat,s.lon]);
+    const q=isQ();const spot={};for(let i=0;i<months.length;i+=4){const r=await Promise.all(months.slice(i,i+4).map(k=>spotMonth(+k.slice(0,4),+k.slice(5),q)));r.forEach(o=>Object.assign(spot,o))}
+    const temps=await tempsFor(s,P.a,P.b);if(!dead){setData({spot,temps,q,key:P.id+P.a+P.b});setBusy(false)}})();return()=>{dead=true}},[P&&P.id,P&&P.a,P&&P.b,s.lat,s.lon,s.priceRes]);
   const src=activeSrc(s);
-  const R2=useMemo(()=>{if(!data||!P)return null;const{spot,temps}=data;const bp=baseProfile(use,temps);
+  const R2=useMemo(()=>{if(!data||!P)return null;const{spot,temps}=data;const bp=baseProfile(use,temps);const q4=!!data.q,st=q4?QH:HOUR;
     const prof=baseMan!=null?Array(24).fill(baseMan/24):bp.prof;const ilps=src.filter(x=>x.kind==='ilp'||x.kind==='mlp');
-    const rows=[];let miss=0;for(let t=P.a;t<P.b;t+=HOUR){const q=use.get(t);if(q==null)continue;const sp=spot[t],T=temps[t];if(sp==null||T==null){miss++;continue}
-      const hel=Math.max(0,q-prof[hkiH(t)]);const cop=ilps.length?Math.max(...ilps.map(x=>copOf(x,T))):1;rows.push({t,q,sp,T,hel,heat:hel*((1-ilpShare/100)+ilpShare/100*cop),low:isLow(s,t)})}
+    // Varttitilassa jokainen vartti omalla hinnallaan; tuntikulutus jaetaan tasan vartteihin, lämpötila on tunnin arvo
+    const rows=[];let miss=0;for(let t=P.a;t<P.b;t+=st){const h0=hourOf(t);const q=!q4?use.get(t):nat===QH?useN.get(t):(use.get(h0)!=null?use.get(h0)/4:null);if(q==null)continue;
+      const sp=spot[t]??spot[h0],T=temps[h0];if(sp==null||T==null){miss+=st/HOUR;continue}
+      const hel=Math.max(0,q-prof[hkiH(t)]*st/HOUR);const cop=ilps.length?Math.max(...ilps.map(x=>copOf(x,T))):1;rows.push({t,q,sp,T,hel,heat:hel*((1-ilpShare/100)+ilpShare/100*cop),low:isLow(s,t)})}
     const dh=rows.reduce((a,r)=>a+Math.max(0,17-r.T),0);const wsrc=src.find(x=>x.kind==='wood');const woodQ=woodM3*s.energy*((wsrc?.eff??85)/100);
     const tot={},mon={},sum={kwh:0,hel:0,q:0,el:0,best:0};for(const x of src)tot[x.id]=0;
     for(const r of rows){r.heat+=dh?woodQ*Math.max(0,17-r.T)/dh:0;const k=ym(r.t),M=mon[k]||(mon[k]={m:k,kwh:0,hel:0,q:0,T:0,n:0});
       const el=elec(s,r.sp,r.low);sum.kwh+=r.q;sum.hel+=r.hel;sum.q+=r.heat;sum.el+=r.q*el/100;M.kwh+=r.q;M.hel+=r.hel;M.q+=r.heat;M.T+=r.T;M.n++;let mn=Infinity;
       for(const x of src){const c=costOf(x,s,r.sp,r.T,r.low);if(!isFinite(c))continue;const e=r.heat*c/100;tot[x.id]+=e;M[x.id]=(M[x.id]||0)+e;if(c<mn)mn=c}if(isFinite(mn))sum.best+=r.heat*mn/100}
     const months=Object.values(mon).sort((a,b)=>a.m<b.m?-1:1).map(M=>({...M,T:M.T/M.n}));
-    return{tot,months,sum,miss,n:rows.length,base:prof.reduce((a,b)=>a+b,0),baseDays:bp.days,avgSpot:rows.reduce((a,r)=>a+r.sp,0)/(rows.length||1)}},[data,use,s,P&&P.id]);
+    return{tot,months,sum,miss,n:rows.length,base:prof.reduce((a,b)=>a+b,0),baseDays:bp.days,avgSpot:rows.reduce((a,r)=>a+r.sp,0)/(rows.length||1)}},[data,use,useN,s,P&&P.id]);
   const names=Object.fromEntries(src.map(x=>[x.id,x.name]));
   const head=html`<section class="panel"><div class="ptitle"><h2>${tr('Talon sähkönkulutus (Fingrid Datahub)','House electricity use (Fingrid Datahub)')}</h2>
       <label class="btn pri" style=${{display:'inline-flex',alignItems:'center'}}>${u?tr('Tuo uusi CSV','Import new CSV'):tr('Tuo CSV-tiedosto','Import CSV file')}<input type="file" accept=".csv,text/csv" multiple style=${{display:'none'}} onChange=${onFile}/></label></div>
-    ${u?html`<p style=${{margin:0}}>${tr('Käyttöpaikka','Metering point')} ${u.g}: ${new Date(u.t0).toLocaleDateString(LOC())}–${new Date(u.t0+(u.kwh.length-1)*HOUR).toLocaleDateString(LOC())}, ${f(use.size,0)} ${tr('tuntia, yhteensä','hours, total')} ${f([...use.values()].reduce((a,b)=>a+b,0),0)} kWh.
+    ${u?html`<p style=${{margin:0}}>${tr('Käyttöpaikka','Metering point')} ${u.g}: ${new Date(u.t0).toLocaleDateString(LOC())}–${new Date(u.t0+(u.kwh.length-1)*HOUR).toLocaleDateString(LOC())}, ${f(use.size,0)} ${tr('tuntia','hours')}${nat===QH?tr(' (15 min mittaus)',' (15-min metering)'):''}, ${tr('yhteensä','total')} ${f([...use.values()].reduce((a,b)=>a+b,0),0)} kWh.
       <button class="btn" style=${{marginLeft:8,minHeight:36}} onClick=${()=>{if(confirm(tr('Poistetaanko tuodut kulutustiedot tästä selaimesta?','Delete the imported consumption data from this browser?'))){saveUse(null);setU(null);setData(null);setMsg('')}}}>${tr('Poista','Delete')}</button></p>`
      :html`<ol style=${{margin:'0 0 0 1.2em',padding:0}}><li>${tr('Kirjaudu','Sign in to')} <a href="https://oma.datahub.fi" target="_blank" rel="noopener" style=${{color:'var(--or)'}}>oma.datahub.fi</a> ${tr('-palveluun Suomi.fi-tunnistuksella.','with Suomi.fi identification.')}</li>
       <li>${tr('Valitse Energiaraportti, aikaväli (esim. 2 vuotta) ja lataa CSV.','Open the energy report, pick a period (e.g. 2 years) and download the CSV.')}</li><li>${tr('Tuo tiedosto tähän. Se luetaan vain tässä selaimessa eikä lähde minnekään.','Import the file here. It is read only in this browser and is not sent anywhere.')}</li></ol>`}
@@ -729,17 +754,17 @@ function Usage({s,set}){
     <input type="range" min=${mn} max=${mx} step=${st} value=${v??R2?.base??0} onInput=${e=>set({[k]:+e.target.value})}/></div>`;
   return html`${head}
     <section class="panel"><div class="ptitle"><h2>${tr('Mitä lämmitys olisi maksanut','What heating would have cost')}</h2>
-      <select style=${{width:'auto',minWidth:260}} value=${P.id} onChange=${e=>setPid(e.target.value)}>${ps.map(p=>html`<option key=${p.id} value=${p.id}>${p.n}</option>`)}</select></div>
+      <div class="row" style=${{flexWrap:'wrap'}}><${ResTabs} s=${s} set=${set}/><select style=${{width:'auto',minWidth:260}} value=${P.id} onChange=${e=>setPid(e.target.value)}>${ps.map(p=>html`<option key=${p.id} value=${p.id}>${p.n}</option>`)}</select></div></div>
       ${busy||!R2?html`<p class="note">${tr('Haetaan jakson pörssihinnat ja lämpötilat…','Fetching spot prices and temperatures for the period…')}</p>`:!R2.n?html`<p class="note warn">${tr('Jakson pörssihintoja tai lämpötiloja ei saatu haettua (verkko tai selaimen esto). Avaa sovellus osoitteesta rextherunt77.github.io/heating-comparison.','Could not fetch spot prices or temperatures for the period (network or browser block). Open the app at rextherunt77.github.io/heating-comparison.')}</p>`:html`
       <div class="now"><div class="stat"><div class="k">${tr('Sähköä kulunut','Electricity used')}</div><div class="v">${f(R2.sum.kwh,0)} kWh</div></div>
         <div class="stat"><div class="k">${tr('Lämmitykseen (arvio)','For heating (est.)')}</div><div class="v">${f(R2.sum.hel,0)} kWh</div></div>
         <div class="stat"><div class="k">${tr('Lämmön tarve (arvio)','Heat demand (est.)')}</div><div class="v">${f(R2.sum.q,0)} kWh</div></div></div>
-      <p class="note">${tr('Sähkön energia, siirto ja verot jaksolla:','Electricity energy, transfer and taxes for the period:')} <b>${f(R2.sum.el,0)} €</b> ${tr('(ilman perusmaksuja), pörssihinnan keskiarvo','(excluding fixed fees), average spot price')} ${f(R2.avgSpot)} ${SK}. ${R2.miss?tr(`${R2.miss} tuntia ohitettiin puuttuvan hinnan tai lämpötilan vuoksi.`,`${R2.miss} hours skipped for missing price or temperature.`):''}</p>
+      <p class="note">${tr('Sähkön energia, siirto ja verot jaksolla:','Electricity energy, transfer and taxes for the period:')} <b>${f(R2.sum.el,0)} €</b> ${tr('(ilman perusmaksuja), pörssihinnan keskiarvo','(excluding fixed fees), average spot price')} ${f(R2.avgSpot)} ${SK}. ${R2.miss?tr(`${f(R2.miss,R2.miss%1?2:0)} tuntia ohitettiin puuttuvan hinnan tai lämpötilan vuoksi.`,`${f(R2.miss,R2.miss%1?2:0)} hours skipped for missing price or temperature.`):''}</p>
       <div class="board">${rank.map(([id,v],i)=>html`<div key=${id} class=${'res'+(i===0?' win':'')}><div class="pos">${i+1}</div>
         <div><div class="name">${names[id]}</div><div class="tag">${i===0?tr('Edullisin','Cheapest'):'+'+f(v-best[1],0)+' €'}</div></div>
         <div class="bar"><i style=${{width:(v/worst[1]*100)+'%',background:i?colorOf(s,id):undefined}}></i></div>
         <div class="big"><div class="v">${f(v,0)} €</div><div class="u">${f(v/R2.sum.q*100)} ${SK}</div></div></div>`)}
-        <div class="res"><div class="pos">★</div><div><div class="name">${tr('Halvin joka tunti','Cheapest every hour')}</div><div class="tag">${tr('vaihtaen tunneittain halvimpaan','switching to the cheapest each hour')}</div></div><div></div>
+        <div class="res"><div class="pos">★</div><div><div class="name">${isQ()?tr('Halvin joka vartti','Cheapest every quarter-hour'):tr('Halvin joka tunti','Cheapest every hour')}</div><div class="tag">${isQ()?tr('vaihtaen varteittain halvimpaan','switching to the cheapest each quarter-hour'):tr('vaihtaen tunneittain halvimpaan','switching to the cheapest each hour')}</div></div><div></div>
           <div class="big"><div class="v">${f(R2.sum.best,0)} €</div><div class="u">${tr('säästö','saves')} ${f(best[1]-R2.sum.best,0)} € ${tr('vs. paras yksittäinen','vs. best single source')}</div></div></div></div>
       <div class="tipbox" ref=${setTb} data-hint=${tr('Kosketa tai osoita kaaviota nähdäksesi tiedot','Touch or point at the chart to see details')} style=${{minHeight:(innerWidth<600?104:80)+Math.ceil(src.length/2)*22}}></div>
     <div class="fig" style=${{height:'clamp(300px,44vw,420px)'}}><${R.ResponsiveContainer} width="100%" height="100%">
@@ -844,41 +869,43 @@ function Help({go,startTour}){
 class Guard extends React.Component{constructor(p){super(p);this.state={e:null}}static getDerivedStateFromError(e){return{e}}
   render(){return this.state.e?html`<section class="panel"><h2>${tr('Tämä näkymä kaatui','This view crashed')}</h2><p class="note warn">${String(this.state.e.message||this.state.e)}</p><button class="btn" onClick=${()=>this.setState({e:null})}>${tr('Yritä uudelleen','Try again')}</button></section>`:this.props.children}}
 function App(){
-  const[s,setS]=useState(load);LANG=s.lang||'fi';SK=tr('snt/kWh','c/kWh');SN=tr('snt','c');useEffect(()=>{document.documentElement.lang=LANG},[LANG]);
+  const[s,setS]=useState(load);LANG=s.lang||'fi';STEP=s.priceRes==='q'?QH:HOUR;SK=tr('snt/kWh','c/kWh');SN=tr('snt','c');useEffect(()=>{document.documentElement.lang=LANG},[LANG]);
   const set=useCallback(p=>setS(o=>{const n={...o,...p};store(n);return n}),[]);
   const pg=()=>['#asetukset','#aikajana','#kulutus','#ohje'].includes(location.hash)?location.hash.slice(1):'vertailu';const[page,setPage]=useState(pg);
-  const[live,setLive]=useState({spot:null,temp:null,series:[],temps:{},msg:''});const[loading,setLoading]=useState(false);
+  const[live,setLive]=useState({now:null,temp:null,pts:[],temps:{},msg:''});const[loading,setLoading]=useState(false);
   const[,setTick]=useState(0);const[sim,setSim]=useState(false);const[pi,setPi]=useState(null);const[clock,setClock]=useState(hkiHour());const[simNight,setSimNight]=useState(()=>isLow(load(),Date.now()));const sRef=React.useRef(s);sRef.current=s;
   const refresh=useCallback(async()=>{setLoading(true);setClock(hkiHour());
     const[a,b,c,d]=await Promise.allSettled([getJSON(SPOT_URL),getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${sRef.current.lat}&longitude=${sRef.current.lon}&current=temperature_2m&hourly=temperature_2m&past_days=1&forecast_days=2&timezone=GMT`),getJSON(SERIES_URL),getJSON(HIST_URL)]);
     const ok=x=>x.status==='fulfilled'?x.value:null;
-    const agg=new Map(),add=(src,t,v)=>{if(!isFinite(t)||typeof v!=='number')return;const h=Math.floor(t/HOUR)*HOUR,k=src+h;
-      const e=agg.get(k)||{src,t:h,sum:0,n:0};e.sum+=v;e.n++;agg.set(k,e)};
+    const pts=[],add=(src,t,v)=>{if(isFinite(t)&&typeof v==='number')pts.push({src,t,v})};
     const hist=ok(d);if(hist&&Array.isArray(hist.prices))hist.prices.forEach(p=>add('h',Date.parse(p.startDate),p.price));
     const ser=ok(c);if(Array.isArray(ser))ser.forEach(p=>add('s',Date.parse(p.DateTime),typeof p.PriceWithTax==='number'?p.PriceWithTax*100:null));
-    const byH=new Map();for(const e of agg.values())if(e.src==='h'&&!byH.has(e.t))byH.set(e.t,e.sum/e.n);
-    for(const e of agg.values())if(e.src==='s')byH.set(e.t,e.sum/e.n);
-    const now=Date.now();const series=[...byH].map(([t,spot])=>({t,spot})).filter(x=>x.t>=now-24*HOUR).sort((x,y)=>x.t-y.t);
+    const now=Date.now();
     const w=ok(b);const temps={};if(w&&w.hourly&&Array.isArray(w.hourly.time))w.hourly.time.forEach((tm,i)=>{const v=w.hourly.temperature_2m[i];if(typeof v==='number')temps[Date.parse(tm+'Z')]=v});
-    const cur=series.find(x=>x.t<=now&&now<x.t+HOUR);
-    let spot=ok(a)&&typeof ok(a).PriceWithTax==='number'?ok(a).PriceWithTax*100:null;if(spot==null&&cur)spot=cur.spot;
+    const jn=ok(a)&&typeof ok(a).PriceWithTax==='number'?ok(a).PriceWithTax*100:null;
+    const spot=jn??(buildSeries(pts,QH).find(x=>x.t<=now&&now<x.t+QH)||{}).spot??null;
     let temp=typeof w?.current?.temperature_2m==='number'?w.current.temperature_2m:null;if(temp==null)temp=temps[Math.floor(now/HOUR)*HOUR]??null;
     const t=new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
     const miss=[spot==null&&tr('spot-hintaa','the spot price'),temp==null&&tr('lämpötilaa','the temperature')].filter(Boolean);
-    setLive({spot,temp,series,temps,err:miss.length>0,msg:()=>miss.length?tr(`Ei saatu haettua ${miss.join(' eikä ')} (verkko tai selaimen esto). Käytetään manuaalisia arvoja, joita voit säätää yllä.`,`Could not fetch ${miss.join(' or ')} (network or browser block). Using manual values you can adjust above.`):tr(`Päivitetty klo ${t}.${series.length?'':' Tuntihintoja ei saatu.'}`,`Updated at ${t}.${series.length?'':' Hourly prices not available.'}`)});
+    setLive({now:jn,temp,pts,at:now,temps,err:miss.length>0,msg:()=>miss.length?tr(`Ei saatu haettua ${miss.join(' eikä ')} (verkko tai selaimen esto). Käytetään manuaalisia arvoja, joita voit säätää yllä.`,`Could not fetch ${miss.join(' or ')} (network or browser block). Using manual values you can adjust above.`):tr(`Päivitetty klo ${t}.${pts.length?'':' Tuntihintoja ei saatu.'}`,`Updated at ${t}.${pts.length?'':' Hourly prices not available.'}`)});
     setLoading(false)},[]);
   useEffect(()=>{refresh()},[s.lat,s.lon]);
   useEffect(()=>{const h=()=>setPage(pg());addEventListener('hashchange',h);
     const iv=setInterval(()=>{setClock(hkiHour());setTick(x=>x+1)},20000);return()=>{removeEventListener('hashchange',h);clearInterval(iv)}},[]);
-  const hours=useMemo(()=>live.series.map(x=>{const tp=live.temps[x.t]??live.temp??s.simTemp;const night=isLow(s,x.t);const c=costs(s,x.spot,tp,night);
-    return{t:x.t,spot:x.spot,temp:live.temps[x.t]??null,night,best:c.best,cost:c.o[c.best],lim:c.lim}}),[live,s]);
+  // Sarja valitulla resoluutiolla; lämpötilaennuste on tunneittainen, joten vartti käyttää tuntinsa lämpötilaa
+  const series=useMemo(()=>buildSeries(live.pts,STEP).filter(x=>x.t>=(live.at||Date.now())-24*HOUR),[live,STEP]);
+  const hours=useMemo(()=>series.map(x=>{const T=live.temps[hourOf(x.t)];const tp=T??live.temp??s.simTemp;const night=isLow(s,x.t);const c=costs(s,x.spot,tp,night);
+    return{t:x.t,spot:x.spot,temp:T??null,night,best:c.best,cost:c.o[c.best],lim:c.lim}}),[series,live,s]);
+  // Nyt-hinta: varttitilassa kuluvan vartin hinta (JustNow), tuntitilassa kuluvan tunnin varttien keskiarvo
+  const nowMs=Date.now();const curS=series.find(x=>x.t<=nowMs&&nowMs<x.t+STEP);
+  const liveV={...live,spot:isQ()?(live.now??curS?.spot??null):(curS?.spot??live.now??null)};
   const go=p=>{setPage(p);try{location.hash=p}catch(e){}};
   const[tour,setTour]=useState(()=>load().tourDone?null:0);const startTour=()=>setTour(0);const endTour=()=>{setTour(null);set({tourDone:true});go('vertailu');scrollTo(0,0)};
   return html`<div class="wrap">
     <header><div class="brandrow">${LOGO}<div><div class="brand">HEATING<b>COMPARISON</b></div><div class="sub">${tr('Mikä talosi lämmönlähteistä on halvin nyt','Which of your heat sources is cheapest now')} · ${s.city||tr('oma sijainti','own location')}</div></div></div><div class="hbtns"><button class="qbtn" data-tour="ohje" aria-current=${page==='ohje'} aria-label=${tr('Käyttöohje','User manual')} title=${tr('Käyttöohje','User manual')} onClick=${()=>{go('ohje');scrollTo(0,0)}}>?</button><span class="tag vtag" title=${tr('Versiohistoria Asetuksissa','Version history in Settings')} onClick=${()=>go('asetukset')}>v${VERSION}</span></div>
       </header>
-    <${Guard} key=${page}>${page==='vertailu'?html`<${Compare} hours=${hours} pi=${pi} setPi=${setPi} s=${s} set=${set} live=${live} loading=${loading} refresh=${refresh} clock=${clock} sim=${sim} setSim=${setSim} simNight=${simNight} setSimNight=${setSimNight} go=${go}/>`
-      :page==='aikajana'?html`<${Timeline} hours=${hours} s=${s} go=${go}/>`
+    <${Guard} key=${page}>${page==='vertailu'?html`<${Compare} hours=${hours} pi=${pi} setPi=${setPi} s=${s} set=${set} live=${liveV} loading=${loading} refresh=${refresh} clock=${clock} sim=${sim} setSim=${setSim} simNight=${simNight} setSimNight=${setSimNight} go=${go}/>`
+      :page==='aikajana'?html`<${Timeline} hours=${hours} s=${s} set=${set} go=${go}/>`
       :page==='kulutus'?html`<${Usage} s=${s} set=${set}/>`
       :page==='ohje'?html`<${Help} go=${go} startTour=${startTour}/>`
       :html`<${Settings} s=${s} set=${set} go=${go} startTour=${startTour} reset=${()=>{setS({...DEF,tourDone:true});store({...DEF,tourDone:true})}}/>`}</${Guard}>
